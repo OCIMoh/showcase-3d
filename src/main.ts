@@ -162,9 +162,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 100);
   });
 
-  // 7. Track Real Asset Loading & Buffer Progress with Fail-Safe Timeout
+  // 7. Wait until all fonts + WebGL textures are decoded and uploaded (with generous 30s deadlock guard)
   const minLoadTimePromise = new Promise((res) => setTimeout(res, 1800));
-  const maxTimeoutPromise = new Promise((res) => setTimeout(res, 4000));
+  const safetyTimeoutPromise = new Promise((res) => setTimeout(res, 30000));
 
   const assetPreloadPromise = engine
     .preloadAssets((loaded, total, name) => {
@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   Promise.race([
     Promise.all([assetPreloadPromise, minLoadTimePromise]),
-    maxTimeoutPromise
+    safetyTimeoutPromise
   ]).finally(() => {
     loader.finish();
   });

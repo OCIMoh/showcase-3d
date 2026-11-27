@@ -17,7 +17,10 @@ import { CarouselPass } from './renderer/carouselPass';
 import { GalleryPass } from './renderer/galleryPass';
 import { PostProcessingManager } from './gl/postprocessing';
 import { ShowcaseProject, SHOWCASE_PROJECTS } from '../../data/showcaseProjects';
+import liveBuilds from '../../data/liveBuilds.json';
 import { SpatialWaypoint, WAYPOINT_CONFIGS } from './core/spatialState';
+
+const LIVE_BUILD_SLUGS = new Set<string>(liveBuilds);
 
 export interface CylinderCarouselOptions {
   container: HTMLElement;
@@ -229,7 +232,7 @@ export class CylinderCarouselEngine {
           const centerProj = this.projects[this.lastCenterIdx] || this.projects[0];
           if (centerProj) {
             const bounds = this.arcHud.getBounds();
-            this.openProject(centerProj, bounds.left + bounds.width / 2, bounds.top);
+            this.launchOrOpenProject(centerProj, bounds.left + bounds.width / 2, bounds.top);
           }
         }
       },
@@ -299,7 +302,7 @@ export class CylinderCarouselEngine {
           const hit = this.carouselPass.hitTest(
             cx, cy, this.projects, this.pos, this.projMat, this.viewMat, this.canvas.width, this.canvas.height, this.responsiveScale
           );
-          if (hit) this.openProject(hit, cx, cy);
+          if (hit) this.launchOrOpenProject(hit, cx, cy);
         }
       },
       onWheel: (dx, dy) => {
@@ -564,6 +567,33 @@ export class CylinderCarouselEngine {
     }
 
     this.rafId = requestAnimationFrame(this.tick);
+  }
+
+  /**
+   * Navigates directly to the self-hosted live build if synced, otherwise opens the 3D case study.
+   */
+  private launchOrOpenProject(proj: ShowcaseProject, clientX: number, clientY: number): void {
+    if (LIVE_BUILD_SLUGS.has(proj.slug)) {
+      const curtain = document.createElement('div');
+      curtain.style.cssText =
+        'position:fixed;inset:0;z-index:2147483647;background:#08080a;color:#f5f5f0;' +
+        'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;' +
+        'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;opacity:0;transition:opacity 0.22s ease;';
+      const title = proj.title.split('—')[0].trim().toUpperCase();
+      curtain.innerHTML =
+        `<div style="font-size:11px;letter-spacing:0.24em;opacity:0.6;">SHOWCASE3D // LIVE BUILD</div>` +
+        `<div style="font-size:15px;letter-spacing:0.14em;font-weight:500;">${title}</div>` +
+        `<div style="font-size:10px;letter-spacing:0.2em;opacity:0.45;">LOADING EXPERIENCE...</div>`;
+      document.body.appendChild(curtain);
+      requestAnimationFrame(() => {
+        curtain.style.opacity = '1';
+      });
+      setTimeout(() => {
+        window.location.assign(`/live/${proj.slug}/`);
+      }, 180);
+      return;
+    }
+    this.openProject(proj, clientX, clientY);
   }
 
   /**

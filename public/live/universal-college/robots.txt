@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /_not-found
+
+Sitemap: https://universalcollegepatran.in/sitemap.xml

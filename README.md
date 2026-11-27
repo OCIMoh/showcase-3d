@@ -50,3 +50,14 @@ Type-checks TypeScript and compiles a minified, high-performance production bund
 npm run preview
 ```
 Previews the production build locally.
+
+
+
+wraith: D:\projects\New folder (2)\camp
+amc: D:\projects\amc-journey
+lumina: D:\projects\New folder (2)\lumina
+koi-fish: D:\projects\koi-create-daily
+universal-college:D:\projects\universal_university
+jimmy-oye: D:\projects\jimmy-oye
+amit-tandon: D:\projects\amit-tandon
+adieu-perfume: D:\projects\New folder (2)\joxy

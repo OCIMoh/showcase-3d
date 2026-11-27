@@ -1,0 +1,9 @@
+:HL["/live/touche-keyboard/_next/static/chunks/02nbrdozgc33a.css","style"]
+:HL["/live/touche-keyboard/_next/static/media/1ef31f0c5389e115-s.p.2qjzqy9n17vhg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/live/touche-keyboard/_next/static/media/385c0eceff071084-s.p.3v5wo4ed3zwa0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/live/touche-keyboard/_next/static/media/466e772c7ca57446-s.p.3jhc56h4q_jmd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/live/touche-keyboard/_next/static/media/96517858ba4c7305-s.p.0q1groo9c9r0z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/live/touche-keyboard/_next/static/media/ab36a0eb50081e4c-s.p.1zqxwz3s0tyup.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/live/touche-keyboard/_next/static/media/ae4e51e46960de45-s.p.1raovg-5_h0i0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/touche/frames_new/frame_001.webp","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"CFuRixg7SQFzXyn1YY7OL"}

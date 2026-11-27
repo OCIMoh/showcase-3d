@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { margin: 0; background: #8f1009; color: white; font-family: sans-serif; }
+    .container { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+    .text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 100px; font-weight: 900; z-index: 1; }
+    video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 2; }
+    .blend-lighten { mix-blend-mode: lighten; }
+    .blend-screen { mix-blend-mode: screen; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="text">
+      <div>CREATE</div>
+      <div>DAILY</div>
+    </div>
+    <video src="/live/koi-fish-3d/koi.mp4" autoplay loop muted playsinline class="blend-lighten"></video>
+  </div>
+</body>
+</html>

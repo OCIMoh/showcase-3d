@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Find a Café — Lumina Coffee Roasters</title>
+  <meta name="description" content="Find a Lumina Coffee café near you. Locations in New York, London, Tokyo, Sydney and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #110f0e;
+      --bg2: #1a1714;
+      --text: #FDFBF7;
+      --muted: rgba(253,251,247,0.55);
+      --accent: #C8A97E;
+      --border: rgba(253,251,247,0.08);
+      --font-d: 'Playfair Display', serif;
+      --font-b: 'Inter', sans-serif;
+      --ease: cubic-bezier(0.19,1,0.22,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-b); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px clamp(20px,5vw,64px);
+      background: rgba(17,15,14,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-family: var(--font-d); font-size: 1.25rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+    .brand span { display: block; font-family: var(--font-b); font-size: .6rem; font-weight: 500; letter-spacing: .25em; color: var(--muted); margin-top: 3px; }
+    .topbar-nav { display: flex; gap: 24px; }
+    .topbar-nav a { font-size: .82rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); transition: color .3s; }
+    .topbar-nav a:hover, .topbar-nav a.active { color: var(--text); }
+    .order-cta {
+      background: var(--accent); color: #000;
+      font-family: var(--font-b); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      padding: 10px 20px; border-radius: 2px; transition: background .3s;
+    }
+    .order-cta:hover { background: #fff; }
+
+    /* Hero */
+    .hero {
+      padding: clamp(60px,10vh,120px) clamp(20px,5vw,64px) clamp(40px,6vh,80px);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero__eyebrow { font-size: .75rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .hero__title { font-family: var(--font-d); font-size: clamp(2.8rem,6vw,5rem); font-weight: 400; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 16px; }
+    .hero__title i { font-style: italic; color: var(--accent); }
+    .hero__sub { font-size: 1rem; color: var(--muted); max-width: 52ch; line-height: 1.6; }
+
+    /* Controls */
+    .controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      padding: 20px clamp(20px,5vw,64px); border-bottom: 1px solid var(--border);
+    }
+    .search-wrap {
+      position: relative; flex: 1; min-width: 220px; max-width: 360px;
+    }
+    .search-wrap::before {
+      content: '⌕'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--muted); pointer-events: none;
+    }
+    #search-input {
+      width: 100%; background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+      font-family: var(--font-b); font-size: .88rem; padding: 11px 14px 11px 40px;
+      border-radius: 2px; outline: none; transition: border-color .25s;
+    }
+    #search-input:focus { border-color: var(--accent); }
+    #search-input::placeholder { color: var(--muted); }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      font-family: var(--font-b); font-size: .72rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 2px; cursor: pointer; transition: all .25s;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.active { background: var(--accent); border-color: var(--accent); color: #000; }
+    .result-count { margin-left: auto; font-size: .78rem; color: var(--muted); white-space: nowrap; }
+
+    /* Layout */
+    .layout { display: grid; grid-template-columns: 1fr 420px; min-height: calc(100vh - 200px); }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } #map-panel { display: none; } }
+
+    /* Café List */
+    #cafe-list { padding: clamp(28px,4vh,48px) clamp(20px,5vw,64px); display: flex; flex-direction: column; gap: 20px; }
+    .cafe-card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 4px;
+      display: grid; grid-template-columns: 180px 1fr; overflow: hidden;
+      cursor: pointer; transition: border-color .3s, transform .4s var(--ease);
+    }
+    .cafe-card:hover, .cafe-card.active { border-color: var(--accent); transform: translateX(4px); }
+    .cafe-card__img { width: 100%; height: 100%; min-height: 160px; object-fit: cover; display: block; }
+    .cafe-card__body { padding: 20px 22px; }
+    .cafe-card__city { font-size: .68rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .cafe-card__name { font-family: var(--font-d); font-size: 1.2rem; font-weight: 400; margin-bottom: 6px; }
+    .cafe-card__address { font-size: .8rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+    .cafe-card__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .cafe-card__tag { font-size: .65rem; font-weight: 500; letter-spacing: .06em; padding: 4px 10px; border: 1px solid var(--border); border-radius: 2px; color: var(--muted); }
+    .cafe-card__hours { font-size: .76rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .open-dot { width: 7px; height: 7px; border-radius: 50%; background: #4caf7c; display: inline-block; flex-shrink: 0; }
+    .closed-dot { background: #e05555; }
+    .cafe-card__actions { display: flex; gap: 10px; margin-top: 14px; }
+    .btn-sm {
+      font-family: var(--font-b); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 2px; cursor: pointer; transition: all .3s;
+    }
+    .btn-sm--primary { background: var(--accent); color: #000; border: none; }
+    .btn-sm--primary:hover { background: #fff; }
+    .btn-sm--ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+    .btn-sm--ghost:hover { border-color: var(--text); color: var(--text); }
+
+    .no-results {
+      grid-column: 1/-1; text-align: center; padding: 80px 20px;
+      color: var(--muted); font-size: .9rem; display: none;
+    }
+
+    /* Map Panel */
+    #map-panel {
+      position: sticky; top: 69px; height: calc(100vh - 69px);
+      background: var(--bg2); border-left: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .map-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px);
+      position: relative; overflow: hidden;
+    }
+    .map-glow {
+      position: absolute; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,169,126,0.12) 0%, transparent 70%);
+      animation: mapPulse 4s ease-in-out infinite;
+    }
+    @keyframes mapPulse { 0%,100% { transform: scale(1); opacity: .7; } 50% { transform: scale(1.15); opacity: 1; } }
+    .map-pins { position: relative; width: 280px; height: 240px; }
+    .map-pin {
+      position: absolute; display: flex; flex-direction: column; align-items: center; gap: 0;
+      cursor: pointer; transition: transform .3s;
+    }
+    .map-pin:hover { transform: translateY(-4px); }
+    .map-pin.active .pin-head { background: var(--accent); transform: scale(1.3); }
+    .pin-head { width: 14px; height: 14px; border-radius: 50%; background: rgba(200,169,126,0.5); border: 2px solid var(--accent); transition: all .3s; }
+    .pin-label {
+      margin-top: 6px; font-size: .65rem; font-weight: 600; letter-spacing: .08em;
+      color: var(--muted); white-space: nowrap; background: rgba(17,15,14,0.8);
+      padding: 3px 8px; border-radius: 2px;
+    }
+    .pin-ripple {
+      position: absolute; width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid var(--accent); top: -7px; left: -7px;
+      animation: ripple 2.5s ease-out infinite;
+    }
+    @keyframes ripple { 0% { transform: scale(.8); opacity: .6; } 100% { transform: scale(2.5); opacity: 0; } }
+    .map-label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+    /* No results */
+    .no-results-msg { text-align: center; padding: 80px 20px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px clamp(20px,5vw,64px);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+      color: var(--muted); font-size: .78rem;
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { transition: color .2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 700px) {
+      .cafe-card { grid-template-columns: 1fr; }
+      .cafe-card__img { min-height: 160px; max-height: 180px; }
+      .topbar-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">Lumina<span>Coffee Roasters</span></a>
+    <nav class="topbar-nav">
+      <a href="shop.html">Shop</a>
+      <a href="cafes.html" class="active">Find a Café</a>
+      <a href="order.html">Order</a>
+    </nav>
+    <a href="order.html" class="order-cta">Order Now</a>
+  </header>
+
+  <section class="hero">
+    <p class="hero__eyebrow">Our Spaces</p>
+    <h1 class="hero__title">Find your <i>perfect</i><br>morning ritual.</h1>
+    <p class="hero__sub">Every Lumina café is designed as a sanctuary for the senses — a place where time slows, and great coffee invites you to stay a little longer.</p>
+  </section>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <input type="search" id="search-input" placeholder="Search by city or name…" aria-label="Search cafés">
+    </div>
+    <div class="filter-chips">
+      <button class="chip active" data-filter="all">All Cities</button>
+      <button class="chip" data-filter="new york">New York</button>
+      <button class="chip" data-filter="london">London</button>
+      <button class="chip" data-filter="tokyo">Tokyo</button>
+      <button class="chip" data-filter="sydney">Sydney</button>
+    </div>
+    <span class="result-count" id="result-count">8 locations</span>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div id="cafe-list" aria-label="Café locations"></div>
+      <div class="no-results-msg" id="no-results" style="display:none">No cafés match your search.</div>
+    </div>
+
+    <aside id="map-panel" aria-label="Map">
+      <div class="map-placeholder">
+        <div class="map-glow"></div>
+        <div class="map-pins" id="map-pins"></div>
+        <span class="map-label">Interactive locations</span>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>© 2025 Lumina Coffee Roasters</span>
+    <nav class="footer-links">
+      <a href="shop.html">Shop</a>
+      <a href="cafes.html">Cafés</a>
+      <a href="order.html">Order</a>
+      <a href="index.html">The Journey</a>
+    </nav>
+  </footer>
+
+  <script>
+    const CAFES = [
+      {
+        id: 1, name: 'Lumina SoHo', city: 'New York', country: 'US',
+        address: '143 Spring Street, SoHo, New York, NY 10012',
+        tags: ['Espresso Bar', 'Retail', 'Seating'],
+        hours: 'Mon–Fri 7am–7pm · Sat–Sun 8am–6pm',
+        open: true,
+        img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80',
+        mapX: '62%', mapY: '28%',
+      },
+      {
+        id: 2, name: 'Lumina Williamsburg', city: 'New York', country: 'US',
+        address: '88 Bedford Avenue, Williamsburg, Brooklyn, NY 11211',
+        tags: ['Pour-Over Bar', 'Events', 'Roastery'],
+        hours: 'Mon–Sun 7am–8pm',
+        open: true,
+        img: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=500&q=80',
+        mapX: '64%', mapY: '33%',
+      },
+      {
+        id: 3, name: 'Lumina Shoreditch', city: 'London', country: 'UK',
+        address: '22 Boundary Street, Shoreditch, London E2 7JE',
+        tags: ['Espresso Bar', 'Seating', 'Events'],
+        hours: 'Mon–Fri 7:30am–6:30pm · Sat 8am–5pm',
+        open: true,
+        img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80',
+        mapX: '30%', mapY: '20%',
+      },
+      {
+        id: 4, name: 'Lumina Notting Hill', city: 'London', country: 'UK',
+        address: '14 Portobello Road, Notting Hill, London W11 2DQ',
+        tags: ['Retail', 'Seating'],
+        hours: 'Mon–Sun 8am–6pm',
+        open: false,
+        img: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&q=80',
+        mapX: '27%', mapY: '24%',
+      },
+      {
+        id: 5, name: 'Lumina Daikanyama', city: 'Tokyo', country: 'JP',
+        address: '13-1 Daikanyamacho, Shibuya, Tokyo 150-0034',
+        tags: ['Espresso Bar', 'Specialty', 'Retail'],
+        hours: 'Mon–Sun 8am–8pm',
+        open: true,
+        img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500&q=80',
+        mapX: '78%', mapY: '35%',
+      },
+      {
+        id: 6, name: 'Lumina Shimokitazawa', city: 'Tokyo', country: 'JP',
+        address: '2-12-13 Kitazawa, Setagaya, Tokyo 155-0031',
+        tags: ['Pour-Over Bar', 'Seating'],
+        hours: 'Mon–Sun 9am–9pm',
+        open: true,
+        img: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&q=80',
+        mapX: '80%', mapY: '40%',
+      },
+      {
+        id: 7, name: 'Lumina Surry Hills', city: 'Sydney', country: 'AU',
+        address: '248 Crown Street, Surry Hills NSW 2010',
+        tags: ['Roastery', 'Espresso Bar', 'Seating'],
+        hours: 'Mon–Fri 6:30am–4pm · Sat–Sun 7am–3pm',
+        open: true,
+        img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80',
+        mapX: '80%', mapY: '78%',
+      },
+      {
+        id: 8, name: 'Lumina Barangaroo', city: 'Sydney', country: 'AU',
+        address: 'Level 1, 25 Barangaroo Avenue, Sydney NSW 2000',
+        tags: ['Espresso Bar', 'Retail'],
+        hours: 'Mon–Fri 7am–5pm',
+        open: true,
+        img: 'https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=500&q=80',
+        mapX: '82%', mapY: '74%',
+      },
+    ];
+
+    let activeCity = 'all';
+    let searchQuery = '';
+    let activeCard = null;
+
+    function getFiltered() {
+      return CAFES.filter(c => {
+        const matchCity = activeCity === 'all' || c.city.toLowerCase() === activeCity;
+        const q = searchQuery.toLowerCase();
+        const matchSearch = !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q) || c.address.toLowerCase().includes(q);
+        return matchCity && matchSearch;
+      });
+    }
+
+    function isOpenNow() {
+      // Simplified: just use the .open flag
+    }
+
+    function renderCafes() {
+      const list = document.getElementById('cafe-list');
+      const noResults = document.getElementById('no-results');
+      const countEl = document.getElementById('result-count');
+      const filtered = getFiltered();
+
+      countEl.textContent = `${filtered.length} location${filtered.length !== 1 ? 's' : ''}`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = '';
+        noResults.style.display = 'block';
+        return;
+      }
+      noResults.style.display = 'none';
+
+      list.innerHTML = filtered.map(c => `
+        <div class="cafe-card ${activeCard === c.id ? 'active' : ''}" data-id="${c.id}" role="button" tabindex="0" aria-label="${c.name}">
+          <img class="cafe-card__img" src="${c.img}" alt="${c.name}" loading="lazy">
+          <div class="cafe-card__body">
+            <p class="cafe-card__city">${c.city} · ${c.country}</p>
+            <h2 class="cafe-card__name">${c.name}</h2>
+            <p class="cafe-card__address">${c.address}</p>
+            <div class="cafe-card__meta">
+              ${c.tags.map(t => `<span class="cafe-card__tag">${t}</span>`).join('')}
+            </div>
+            <p class="cafe-card__hours">
+              <span class="${c.open ? 'open-dot' : 'open-dot closed-dot'}"></span>
+              ${c.open ? 'Open Now' : 'Closed'} · ${c.hours}
+            </p>
+            <div class="cafe-card__actions">
+              <a class="btn-sm btn-sm--primary" href="order.html?cafe=${encodeURIComponent(c.name)}">Order Here</a>
+              <button class="btn-sm btn-sm--ghost" onclick="event.stopPropagation(); window.open('https://maps.google.com/?q=${encodeURIComponent(c.address)}','_blank')">Directions</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.cafe-card').forEach(card => {
+        card.addEventListener('click', () => {
+          activeCard = +card.dataset.id;
+          renderCafes();
+          renderPins();
+        });
+      });
+
+      renderPins();
+    }
+
+    function renderPins() {
+      const container = document.getElementById('map-pins');
+      container.innerHTML = CAFES.map(c => `
+        <div class="map-pin ${activeCard === c.id ? 'active' : ''}" style="left:${c.mapX};top:${c.mapY}" data-id="${c.id}" title="${c.name}">
+          <div style="position:relative">
+            <div class="pin-head"></div>
+            ${activeCard === c.id ? '<div class="pin-ripple"></div>' : ''}
+          </div>
+          <span class="pin-label">${c.city}</span>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.map-pin').forEach(pin => {
+        pin.addEventListener('click', () => {
+          activeCard = +pin.dataset.id;
+          renderCafes();
+          renderPins();
+          document.querySelector(`.cafe-card[data-id="${activeCard}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    }
+
+    // Filter chips
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCity = chip.dataset.filter;
+        activeCard = null;
+        renderCafes();
+      });
+    });
+
+    // Search
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      activeCard = null;
+      renderCafes();
+    });
+
+    renderCafes();
+  </script>
+</body>
+</html>

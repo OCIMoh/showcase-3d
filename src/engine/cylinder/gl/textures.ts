@@ -52,6 +52,10 @@ export class TextureManager {
   private galleryTextures: Map<string, (WebGLTexture | null)[]> = new Map();
   private fallbackTexture: WebGLTexture;
   private disposed = false;
+  private previewLoadPromises: Promise<void>[] = [];
+  private totalPreviewImages = 0;
+  private loadedPreviewImages = 0;
+  private preloadProgressCb?: (loaded: number, total: number, name: string) => void;
 
   // Asymmetric multi-image cycling with Liquid Shader Ripple Transitions (Option 2)
   private projects: ShowcaseProject[] = [];
@@ -106,6 +110,9 @@ export class TextureManager {
     this.nextTextures = [];
     this.transitionStartTime.clear();
     this.transitionProgress.clear();
+    this.previewLoadPromises = [];
+    this.totalPreviewImages = 0;
+    this.loadedPreviewImages = 0;
 
     this.previewTextures = projects.map((proj, idx) => {
       const tex = gl.createTexture();
@@ -139,20 +146,52 @@ export class TextureManager {
       this.projectSlides.set(idx, slides);
 
       sources.forEach((src, imgIdx) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          if (this.disposed) return;
-          const composite = this.renderProjectTexture(proj, idx, img);
-          slides[imgIdx] = composite;
-          if (imgIdx === 0) {
-            this.uploadTexture(tex!, composite);
-            if (this.nextTextures[idx]) {
-              this.uploadTexture(this.nextTextures[idx]!, composite);
+        this.totalPreviewImages++;
+        const loadPromise = new Promise<void>((resolve) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+
+          const finalize = async () => {
+            if (this.disposed) {
+              resolve();
+              return;
             }
-          }
-        };
-        img.src = src;
+            try {
+              if (typeof img.decode === 'function') {
+                await img.decode();
+              }
+            } catch {
+              // Ignore decode errors and proceed with loaded image
+            }
+            if (this.disposed) {
+              resolve();
+              return;
+            }
+            const composite = this.renderProjectTexture(proj, idx, img);
+            slides[imgIdx] = composite;
+            if (imgIdx === 0) {
+              this.uploadTexture(tex!, composite);
+              if (this.nextTextures[idx]) {
+                this.uploadTexture(this.nextTextures[idx]!, composite);
+              }
+            }
+            this.loadedPreviewImages++;
+            this.preloadProgressCb?.(this.loadedPreviewImages, this.totalPreviewImages + 1, proj.name);
+            resolve();
+          };
+
+          img.onload = () => {
+            void finalize();
+          };
+          img.onerror = () => {
+            this.loadedPreviewImages++;
+            this.preloadProgressCb?.(this.loadedPreviewImages, this.totalPreviewImages + 1, proj.name);
+            resolve();
+          };
+          img.src = src;
+        });
+
+        this.previewLoadPromises.push(loadPromise);
       });
 
       return tex;
@@ -255,56 +294,28 @@ export class TextureManager {
   }
 
   /**
-   * Preload all key assets with progress callback for Animax Loader.
+   * Waits for fonts and all WebGL preview textures (decoded + GPU uploaded) before dismissing the loader.
    */
   public async preloadAllAssets(
     onProgress?: (loaded: number, total: number, name: string) => void
   ): Promise<void> {
-    const urls: { name: string; url: string }[] = [];
+    this.preloadProgressCb = onProgress;
+    const total = this.totalPreviewImages + 1;
 
-    this.projects.forEach(p => {
-      if (p.galleryImages && p.galleryImages.length > 0) {
-        p.galleryImages.forEach(u => urls.push({ name: p.name, url: u }));
-      } else if (p.previewImageUrl) {
-        urls.push({ name: p.name, url: p.previewImageUrl });
-      }
-    });
-
-    const total = urls.length + 1; // +1 for fonts
-    let loaded = 0;
-
-    const report = (name: string) => {
-      loaded++;
-      if (onProgress) {
-        onProgress(loaded, total, name);
-      }
-    };
-
-    // Wait for document fonts
-    try {
-      await document.fonts.ready;
-      report('Typography Fonts');
-    } catch {
-      report('Typography Fonts');
+    if (onProgress && this.loadedPreviewImages > 0) {
+      onProgress(this.loadedPreviewImages, total, 'Textures');
     }
 
-    // Preload image promises in parallel
-    const promises = urls.map(item => {
-      return new Promise<void>((resolve) => {
-        const img = new Image();
-        img.src = item.url;
-        img.onload = () => {
-          report(item.name);
-          resolve();
-        };
-        img.onerror = () => {
-          report(item.name);
-          resolve();
-        };
-      });
-    });
+    try {
+      await document.fonts.ready;
+    } catch {
+      // Ignore font readiness errors
+    }
 
-    await Promise.all(promises);
+    onProgress?.(Math.min(this.loadedPreviewImages + 1, total), total, 'Typography Fonts');
+
+    await Promise.all(this.previewLoadPromises);
+    onProgress?.(total, total, 'WebGL Textures Ready');
   }
 
   /**

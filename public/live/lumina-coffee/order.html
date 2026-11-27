@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Order — Lumina Coffee Roasters</title>
+  <meta name="description" content="Order Lumina Coffee for delivery or pickup. Fresh-roasted espresso, filter coffee, and seasonal specials." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #110f0e; --bg2: #1a1714; --bg3: #201e1b;
+      --text: #FDFBF7; --muted: rgba(253,251,247,0.55);
+      --accent: #C8A97E; --accent-dim: rgba(200,169,126,0.12);
+      --border: rgba(253,251,247,0.08);
+      --font-d: 'Playfair Display', serif; --font-b: 'Inter', sans-serif;
+      --ease: cubic-bezier(0.19,1,0.22,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-b); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px clamp(20px,5vw,64px);
+      background: rgba(17,15,14,0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-family: var(--font-d); font-size: 1.25rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+    .brand span { display: block; font-family: var(--font-b); font-size: .6rem; font-weight: 500; letter-spacing: .25em; color: var(--muted); margin-top: 3px; }
+    .topbar-nav { display: flex; gap: 24px; }
+    .topbar-nav a { font-size: .82rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); transition: color .3s; }
+    .topbar-nav a:hover, .topbar-nav a.active { color: var(--text); }
+    .shop-cta { background: var(--accent); color: #000; font-family: var(--font-b); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 10px 20px; border-radius: 2px; transition: background .3s; }
+    .shop-cta:hover { background: #fff; }
+
+    /* Hero */
+    .hero {
+      padding: clamp(60px,10vh,100px) clamp(20px,5vw,64px) 0;
+      border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr auto; align-end: end; gap: 32px;
+      padding-bottom: clamp(32px,5vh,60px);
+    }
+    .hero__eyebrow { font-size: .75rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .hero__title { font-family: var(--font-d); font-size: clamp(2.5rem,5.5vw,4.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 16px; }
+    .hero__title i { font-style: italic; color: var(--accent); }
+    .hero__sub { font-size: 1rem; color: var(--muted); max-width: 48ch; line-height: 1.6; }
+    .hero-toggle { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+    .mode-btn {
+      background: var(--bg2); border: 1px solid var(--border); color: var(--muted);
+      font-family: var(--font-b); font-size: .78rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      padding: 14px 24px; border-radius: 2px; cursor: pointer; transition: all .3s; white-space: nowrap;
+    }
+    .mode-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+    .mode-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Main Layout */
+    .page { display: grid; grid-template-columns: 1fr 360px; gap: 0; }
+    @media (max-width: 880px) { .page { grid-template-columns: 1fr; } .order-sidebar { position: relative; top: 0; height: auto; border-left: none; border-top: 1px solid var(--border); } }
+
+    /* Menu */
+    .menu { padding: clamp(28px,4vh,48px) clamp(20px,5vw,64px); }
+    .menu-section { margin-bottom: 48px; }
+    .menu-section__title {
+      font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .menu-items { display: flex; flex-direction: column; gap: 12px; }
+    .menu-item {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px;
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 3px;
+      padding: 16px 20px; cursor: pointer; transition: border-color .3s, transform .3s var(--ease);
+    }
+    .menu-item:hover { border-color: rgba(200,169,126,0.3); transform: translateX(3px); }
+    .menu-item__info {}
+    .menu-item__name { font-family: var(--font-d); font-size: 1.05rem; font-weight: 400; margin-bottom: 4px; }
+    .menu-item__desc { font-size: .78rem; color: var(--muted); line-height: 1.45; }
+    .menu-item__tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .menu-item__tag { font-size: .62rem; letter-spacing: .06em; padding: 3px 8px; border: 1px solid var(--border); border-radius: 2px; color: var(--muted); }
+    .menu-item__right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0; }
+    .menu-item__price { font-family: var(--font-d); font-size: 1.15rem; color: var(--accent); }
+    .add-btn {
+      background: transparent; border: 1px solid var(--accent); color: var(--accent);
+      font-family: var(--font-b); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      padding: 8px 14px; border-radius: 2px; cursor: pointer; transition: all .3s; white-space: nowrap;
+    }
+    .add-btn:hover, .add-btn.added { background: var(--accent); color: #000; }
+
+    /* Customise drawer */
+    .customize-sheet {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.75); opacity: 0; pointer-events: none;
+      transition: opacity .35s;
+      display: flex; align-items: flex-end; justify-content: center;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .customize-sheet.open { opacity: 1; pointer-events: auto; }
+    .customize-panel {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 4px 4px 0 0;
+      width: 100%; max-width: 560px; padding: 28px 28px 40px;
+      transform: translateY(100%); transition: transform .4s var(--ease);
+    }
+    .customize-sheet.open .customize-panel { transform: translateY(0); }
+    .customize-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+    .customize-head h2 { font-family: var(--font-d); font-size: 1.4rem; font-weight: 400; }
+    .customize-head p { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+    .close-sheet { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; line-height: 1; transition: color .2s; }
+    .close-sheet:hover { color: var(--text); }
+    .option-group { margin-bottom: 18px; }
+    .option-group label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 10px; }
+    .option-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      font-family: var(--font-b); font-size: .75rem; font-weight: 500;
+      padding: 8px 16px; border-radius: 2px; cursor: pointer; transition: all .25s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+    .confirm-btn {
+      width: 100%; background: var(--accent); color: #000; border: none; cursor: pointer;
+      font-family: var(--font-b); font-size: .88rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: 16px; border-radius: 2px; margin-top: 20px; transition: background .3s;
+    }
+    .confirm-btn:hover { background: #fff; }
+
+    /* Order Sidebar */
+    .order-sidebar {
+      position: sticky; top: 69px; height: calc(100vh - 69px);
+      border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .sidebar-head { padding: 20px 24px; border-bottom: 1px solid var(--border); }
+    .sidebar-head h2 { font-family: var(--font-d); font-size: 1.3rem; font-weight: 400; margin-bottom: 4px; }
+    .sidebar-mode { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    #order-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    #order-items::-webkit-scrollbar { width: 4px; }
+    #order-items::-webkit-scrollbar-thumb { background: var(--border); }
+    .order-empty { text-align: center; color: var(--muted); padding: 48px 0; font-size: .86rem; line-height: 1.6; }
+    .order-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .order-item__info { flex: 1; }
+    .order-item__name { font-size: .88rem; font-weight: 500; margin-bottom: 2px; }
+    .order-item__mods { font-size: .72rem; color: var(--muted); }
+    .order-item__price { font-size: .88rem; color: var(--accent); flex-shrink: 0; }
+    .order-item__remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 0; transition: color .2s; }
+    .order-item__remove:hover { color: #e05555; }
+    .order-qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .qty-btn { width: 22px; height: 22px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; border-radius: 2px; font-size: .85rem; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+    .qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .qty-val { font-size: .8rem; width: 20px; text-align: center; }
+    .sidebar-foot { padding: 20px 24px; border-top: 1px solid var(--border); }
+    .sb-row { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); margin-bottom: 6px; }
+    .sb-total { display: flex; justify-content: space-between; font-family: var(--font-d); font-size: 1.2rem; margin-bottom: 16px; }
+    .sb-total span:last-child { color: var(--accent); }
+    .place-btn {
+      width: 100%; background: var(--accent); color: #000; border: none; cursor: pointer;
+      font-family: var(--font-b); font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: 16px; border-radius: 2px; transition: background .3s;
+    }
+    .place-btn:hover { background: #fff; }
+    .place-btn:disabled { opacity: .35; cursor: default; }
+
+    /* Pickup/Delivery form */
+    #delivery-form {
+      display: none; flex-direction: column; gap: 12px; margin-bottom: 16px;
+    }
+    #delivery-form.show { display: flex; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      color: var(--text); font-family: var(--font-b); font-size: .85rem;
+      padding: 10px 12px; border-radius: 2px; outline: none; transition: border-color .25s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-group select option { background: #1a1714; }
+    .form-group textarea { resize: vertical; min-height: 70px; }
+
+    /* Success */
+    #order-success {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(0,0,0,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 20px; text-align: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity .5s;
+    }
+    #order-success.open { opacity: 1; pointer-events: auto; }
+    .success-icon { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 2rem; animation: popIn .5s var(--ease) .2s both; }
+    @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    #order-success h2 { font-family: var(--font-d); font-size: 2rem; font-weight: 400; }
+    #order-success p { color: var(--muted); font-size: .9rem; max-width: 38ch; line-height: 1.6; }
+    .success-time { background: var(--accent-dim); border: 1px solid var(--accent); border-radius: 3px; padding: 12px 28px; font-size: .88rem; color: var(--accent); letter-spacing: .08em; }
+    .success-back { margin-top: 8px; background: var(--accent); color: #000; border: none; cursor: pointer; font-family: var(--font-b); font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 14px 32px; border-radius: 2px; transition: background .3s; }
+    .success-back:hover { background: #fff; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 40px clamp(20px,5vw,64px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; color: var(--muted); font-size: .78rem; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { transition: color .2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 600px) { .topbar-nav { display: none; } .hero { grid-template-columns: 1fr; } .menu-item { grid-template-columns: 1fr; } .menu-item__right { flex-direction: row; justify-content: space-between; align-items: center; } }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">Lumina<span>Coffee Roasters</span></a>
+    <nav class="topbar-nav">
+      <a href="shop.html">Shop</a>
+      <a href="cafes.html">Find a Café</a>
+      <a href="order.html" class="active">Order</a>
+    </nav>
+    <a href="shop.html" class="shop-cta">Shop Beans</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="hero__eyebrow">Order Now</p>
+      <h1 class="hero__title">Your <i>perfect</i> cup,<br>your way.</h1>
+      <p class="hero__sub">Order for pickup at any Lumina café or get it delivered fresh to your door. Freshly brewed, always.</p>
+    </div>
+    <div class="hero-toggle">
+      <button class="mode-btn active" data-mode="pickup" id="pickup-btn">📍 Pickup</button>
+      <button class="mode-btn" data-mode="delivery" id="delivery-btn">🚴 Delivery</button>
+    </div>
+  </section>
+
+  <div class="page">
+    <!-- Menu -->
+    <main class="menu" aria-label="Menu">
+
+      <div class="menu-section">
+        <h2 class="menu-section__title">Espresso Drinks</h2>
+        <div class="menu-items" id="drinks-list"></div>
+      </div>
+
+      <div class="menu-section">
+        <h2 class="menu-section__title">Filter & Cold Brew</h2>
+        <div class="menu-items" id="filter-list"></div>
+      </div>
+
+      <div class="menu-section">
+        <h2 class="menu-section__title">Seasonal Specials</h2>
+        <div class="menu-items" id="seasonal-list"></div>
+      </div>
+
+      <div class="menu-section">
+        <h2 class="menu-section__title">Food</h2>
+        <div class="menu-items" id="food-list"></div>
+      </div>
+
+    </main>
+
+    <!-- Order Sidebar -->
+    <aside class="order-sidebar">
+      <div class="sidebar-head">
+        <h2>Your Order</h2>
+        <p class="sidebar-mode" id="mode-label">Pickup · Select a café</p>
+      </div>
+
+      <div id="order-items">
+        <p class="order-empty">Your order is empty.<br>Add items from the menu.</p>
+      </div>
+
+      <div class="sidebar-foot">
+        <form id="delivery-form" novalidate>
+          <div class="form-group">
+            <label for="of-name">Name</label>
+            <input type="text" id="of-name" placeholder="Your name" required>
+          </div>
+          <div class="form-group" id="cafe-select-wrap">
+            <label for="of-cafe">Pickup Location</label>
+            <select id="of-cafe">
+              <option value="">Select a café…</option>
+              <option>Lumina SoHo — New York</option>
+              <option>Lumina Williamsburg — New York</option>
+              <option>Lumina Shoreditch — London</option>
+              <option>Lumina Notting Hill — London</option>
+              <option>Lumina Daikanyama — Tokyo</option>
+              <option>Lumina Shimokitazawa — Tokyo</option>
+              <option>Lumina Surry Hills — Sydney</option>
+              <option>Lumina Barangaroo — Sydney</option>
+            </select>
+          </div>
+          <div class="form-group" id="address-wrap" style="display:none">
+            <label for="of-address">Delivery Address</label>
+            <input type="text" id="of-address" placeholder="Street, City, Postcode">
+          </div>
+          <div class="form-group">
+            <label for="of-notes">Notes (optional)</label>
+            <textarea id="of-notes" placeholder="Oat milk, extra shot, notes…" rows="2"></textarea>
+          </div>
+        </form>
+
+        <div class="sb-row"><span>Subtotal</span><span id="sb-sub">$0.00</span></div>
+        <div class="sb-row"><span id="delivery-fee-label">Est. Pickup</span><span id="delivery-fee">Free</span></div>
+        <div class="sb-total"><span>Total</span><span id="sb-total">$0.00</span></div>
+        <button class="place-btn" id="place-btn" disabled>Place Order</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Customise Sheet -->
+  <div class="customize-sheet" id="customize-sheet" role="dialog" aria-modal="true" aria-label="Customize drink">
+    <div class="customize-panel">
+      <div class="customize-head">
+        <div>
+          <h2 id="cs-title">Flat White</h2>
+          <p id="cs-price">$6.50</p>
+        </div>
+        <button class="close-sheet" id="close-cs" aria-label="Close">×</button>
+      </div>
+
+      <div class="option-group" id="size-group">
+        <label>Size</label>
+        <div class="option-pills" id="size-pills"></div>
+      </div>
+
+      <div class="option-group" id="milk-group">
+        <label>Milk</label>
+        <div class="option-pills">
+          <button class="pill active" data-opt="milk" data-val="Full Cream">Full Cream</button>
+          <button class="pill" data-opt="milk" data-val="Oat">Oat +$0.70</button>
+          <button class="pill" data-opt="milk" data-val="Almond">Almond +$0.70</button>
+          <button class="pill" data-opt="milk" data-val="Soy">Soy +$0.50</button>
+          <button class="pill" data-opt="milk" data-val="No Milk">No Milk</button>
+        </div>
+      </div>
+
+      <div class="option-group" id="strength-group">
+        <label>Strength</label>
+        <div class="option-pills">
+          <button class="pill" data-opt="strength" data-val="Half Shot">Half</button>
+          <button class="pill active" data-opt="strength" data-val="Single">Single</button>
+          <button class="pill" data-opt="strength" data-val="Double">Double +$0.80</button>
+          <button class="pill" data-opt="strength" data-val="Triple">Triple +$1.40</button>
+        </div>
+      </div>
+
+      <div class="option-group" id="temp-group">
+        <label>Temperature</label>
+        <div class="option-pills">
+          <button class="pill active" data-opt="temp" data-val="Hot">Hot</button>
+          <button class="pill" data-opt="temp" data-val="Warm">Warm</button>
+          <button class="pill" data-opt="temp" data-val="Iced">Iced +$0.50</button>
+        </div>
+      </div>
+
+      <button class="confirm-btn" id="confirm-add-btn">Add to Order</button>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div id="order-success">
+    <div class="success-icon">☕</div>
+    <h2 id="success-title">Order Placed!</h2>
+    <p id="success-msg">Your order is being prepared.</p>
+    <div class="success-time" id="success-time">Ready in ~12 minutes</div>
+    <button class="success-back" onclick="resetOrder()">Order Again</button>
+  </div>
+
+  <footer>
+    <span>© 2025 Lumina Coffee Roasters</span>
+    <nav class="footer-links">
+      <a href="shop.html">Shop</a>
+      <a href="cafes.html">Cafés</a>
+      <a href="order.html">Order</a>
+      <a href="index.html">The Journey</a>
+    </nav>
+  </footer>
+
+  <script>
+    const MENU = {
+      drinks: [
+        { id: 'd1', name: 'Flat White', desc: 'Velvety micro-foam with a double ristretto. Silky & rich.', price: 6.5, tags: ['Espresso', 'Milk'], sizes: ['Small 4oz', 'Regular 6oz', 'Large 8oz'], hasMilk: true, hasTemp: true },
+        { id: 'd2', name: 'Long Black', desc: 'Hot water over a double ristretto. Crema intact, bold flavour.', price: 5.5, tags: ['Espresso', 'Black'], sizes: ['Regular', 'Large'], hasMilk: false, hasTemp: true },
+        { id: 'd3', name: 'Cortado', desc: 'Equal parts espresso and warm whole milk. Perfectly balanced.', price: 6.0, tags: ['Espresso', 'Milk'], sizes: ['90ml'], hasMilk: true, hasTemp: false },
+        { id: 'd4', name: 'Oat Latte', desc: 'Our signature espresso over creamy oat milk. Naturally sweet.', price: 7.5, tags: ['Espresso', 'Oat'], sizes: ['Small', 'Regular', 'Large'], hasMilk: true, hasTemp: true },
+        { id: 'd5', name: 'Cappuccino', desc: 'Classic deep foam with velvety espresso. Old-world comfort.', price: 6.0, tags: ['Espresso', 'Milk', 'Foam'], sizes: ['Small', 'Large'], hasMilk: true, hasTemp: false },
+      ],
+      filter: [
+        { id: 'f1', name: 'Filter of the Day', desc: 'Ask your barista for today\'s single-origin brew. Pour-over or batch.', price: 5.5, tags: ['Filter', 'Black'], sizes: ['Regular', 'Large'], hasMilk: false, hasTemp: false },
+        { id: 'f2', name: 'Cold Brew — Classic', desc: '20-hour cold steep. Smooth, chocolate, low acidity. Served over ice.', price: 7.0, tags: ['Cold Brew', 'Black'], sizes: ['Regular', 'Large'], hasMilk: false, hasTemp: false },
+        { id: 'f3', name: 'Cold Brew — Oat', desc: 'Cold brew stirred with oat milk. Creamy, refreshing, naturally sweet.', price: 8.0, tags: ['Cold Brew', 'Oat'], sizes: ['Regular', 'Large'], hasMilk: true, hasTemp: false },
+      ],
+      seasonal: [
+        { id: 's1', name: 'Cardamom Cloud Latte', desc: 'Warming cardamom-spiced espresso with house-made oat foam. Autumn special.', price: 8.5, tags: ['Seasonal', 'Spiced'], sizes: ['Regular', 'Large'], hasMilk: true, hasTemp: true, badge: 'New' },
+        { id: 's2', name: 'Honey Citrus Cold Brew', desc: 'Cold brew, yuzu honey, splash of sparkling water, dried orange. Bright & refreshing.', price: 9.0, tags: ['Seasonal', 'Cold'], sizes: ['Regular'], hasMilk: false, hasTemp: false, badge: 'Limited' },
+      ],
+      food: [
+        { id: 'fo1', name: 'Butter Croissant', desc: 'Laminated in house. Shatteringly flaky, warm to order.', price: 4.5, tags: ['Pastry'], sizes: null, hasMilk: false, hasTemp: false },
+        { id: 'fo2', name: 'Almond Frangipane Toast', desc: 'Sourdough, almond cream, toasted flaked almonds, sprinkle of sea salt.', price: 6.0, tags: ['Toast', 'Vegetarian'], sizes: null, hasMilk: false, hasTemp: false },
+        { id: 'fo3', name: 'Avocado on Rye', desc: 'Crushed avo, everything seasoning, lemon, chilli flakes on dark rye sourdough.', price: 11.0, tags: ['Savoury', 'Vegetarian'], sizes: null, hasMilk: false, hasTemp: false },
+      ],
+    };
+
+    let orderMode = 'pickup';
+    let order = [];
+    let customizing = null;
+    let customOptions = { milk: 'Full Cream', strength: 'Single', temp: 'Hot', size: null };
+
+    function renderMenuSection(items, containerId) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(item => `
+        <div class="menu-item" data-id="${item.id}" role="button" tabindex="0">
+          <div class="menu-item__info">
+            ${item.badge ? `<span style="font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;display:block">${item.badge}</span>` : ''}
+            <div class="menu-item__name">${item.name}</div>
+            <div class="menu-item__desc">${item.desc}</div>
+            <div class="menu-item__tags">${item.tags.map(t => `<span class="menu-item__tag">${t}</span>`).join('')}</div>
+          </div>
+          <div class="menu-item__right">
+            <div class="menu-item__price">$${item.price.toFixed(2)}</div>
+            <button class="add-btn" data-id="${item.id}">+ Add</button>
+          </div>
+        </div>
+      `).join('');
+
+      el.querySelectorAll('.add-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openCustomize(btn.dataset.id);
+        });
+      });
+    }
+
+    function getItem(id) {
+      return [...MENU.drinks, ...MENU.filter, ...MENU.seasonal, ...MENU.food].find(i => i.id === id);
+    }
+
+    function openCustomize(id) {
+      const item = getItem(id);
+      if (!item) return;
+      customizing = item;
+      customOptions = { milk: 'Full Cream', strength: 'Single', temp: 'Hot', size: item.sizes ? item.sizes[0] : null };
+
+      document.getElementById('cs-title').textContent = item.name;
+      document.getElementById('cs-price').textContent = `$${item.price.toFixed(2)}`;
+
+      // Sizes
+      const sizePills = document.getElementById('size-pills');
+      if (item.sizes && item.sizes.length > 1) {
+        document.getElementById('size-group').style.display = '';
+        sizePills.innerHTML = item.sizes.map((s, i) => `<button class="pill ${i === 0 ? 'active' : ''}" data-opt="size" data-val="${s}">${s}</button>`).join('');
+      } else {
+        document.getElementById('size-group').style.display = 'none';
+      }
+
+      document.getElementById('milk-group').style.display = item.hasMilk ? '' : 'none';
+      document.getElementById('strength-group').style.display = item.hasMilk !== false ? '' : 'none';
+      document.getElementById('temp-group').style.display = item.hasTemp ? '' : 'none';
+
+      // Reset pills
+      document.querySelectorAll('.pill').forEach(p => {
+        if (['milk','strength','temp'].includes(p.dataset.opt)) {
+          p.classList.toggle('active', p.dataset.val === customOptions[p.dataset.opt]);
+        }
+      });
+
+      document.getElementById('customize-sheet').classList.add('open');
+    }
+
+    function closeCustomize() {
+      document.getElementById('customize-sheet').classList.remove('open');
+      customizing = null;
+    }
+
+    // Pill selection
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('pill') && e.target.dataset.opt) {
+        const opt = e.target.dataset.opt;
+        document.querySelectorAll(`.pill[data-opt="${opt}"]`).forEach(p => p.classList.remove('active'));
+        e.target.classList.add('active');
+        customOptions[opt] = e.target.dataset.val;
+      }
+    });
+
+    document.getElementById('close-cs').addEventListener('click', closeCustomize);
+    document.getElementById('customize-sheet').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeCustomize();
+    });
+
+    document.getElementById('confirm-add-btn').addEventListener('click', () => {
+      if (!customizing) return;
+      const mods = [];
+      if (customOptions.size) mods.push(customOptions.size);
+      if (customizing.hasMilk) mods.push(customOptions.milk);
+      if (customOptions.strength !== 'Single') mods.push(customOptions.strength);
+      if (customizing.hasTemp && customOptions.temp !== 'Hot') mods.push(customOptions.temp);
+      let extra = 0;
+      if (customOptions.milk === 'Oat' || customOptions.milk === 'Almond') extra += 0.70;
+      if (customOptions.milk === 'Soy') extra += 0.50;
+      if (customOptions.strength === 'Double') extra += 0.80;
+      if (customOptions.strength === 'Triple') extra += 1.40;
+      if (customOptions.temp === 'Iced') extra += 0.50;
+
+      const existing = order.find(o => o.id === customizing.id && o.mods.join(',') === mods.join(','));
+      if (existing) existing.qty++;
+      else order.push({ id: customizing.id, name: customizing.name, price: customizing.price + extra, mods, qty: 1 });
+
+      closeCustomize();
+      renderOrder();
+      document.getElementById('delivery-form').classList.add('show');
+    });
+
+    function renderOrder() {
+      const el = document.getElementById('order-items');
+      const subEl = document.getElementById('sb-sub');
+      const totalEl = document.getElementById('sb-total');
+      const placeBtn = document.getElementById('place-btn');
+      const feeEl = document.getElementById('delivery-fee');
+      const fee = orderMode === 'delivery' ? 3.5 : 0;
+
+      const sub = order.reduce((s, i) => s + i.price * i.qty, 0);
+      const total = sub + fee;
+      subEl.textContent = `$${sub.toFixed(2)}`;
+      totalEl.textContent = `$${total.toFixed(2)}`;
+      feeEl.textContent = fee > 0 ? `$${fee.toFixed(2)}` : 'Free';
+      placeBtn.disabled = order.length === 0;
+
+      if (order.length === 0) {
+        el.innerHTML = '<p class="order-empty">Your order is empty.<br>Add items from the menu.</p>';
+        document.getElementById('delivery-form').classList.remove('show');
+        return;
+      }
+
+      el.innerHTML = order.map(item => `
+        <div class="order-item" data-id="${item.id}" data-mods="${item.mods.join(',')}">
+          <div class="order-item__info">
+            <div class="order-item__name">${item.name}</div>
+            ${item.mods.length ? `<div class="order-item__mods">${item.mods.join(' · ')}</div>` : ''}
+            <div class="order-qty">
+              <button class="qty-btn" data-action="dec" data-id="${item.id}" data-mods="${item.mods.join(',')}">−</button>
+              <span class="qty-val">${item.qty}</span>
+              <button class="qty-btn" data-action="inc" data-id="${item.id}" data-mods="${item.mods.join(',')}">+</button>
+            </div>
+          </div>
+          <div class="order-item__price">$${(item.price * item.qty).toFixed(2)}</div>
+          <button class="order-item__remove" data-id="${item.id}" data-mods="${item.mods.join(',')}" aria-label="Remove ${item.name}">×</button>
+        </div>
+      `).join('');
+
+      el.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mods = btn.dataset.mods;
+          const idx = order.findIndex(o => o.id === btn.dataset.id && o.mods.join(',') === mods);
+          if (idx === -1) return;
+          if (btn.dataset.action === 'inc') order[idx].qty++;
+          else { order[idx].qty--; if (order[idx].qty <= 0) order.splice(idx, 1); }
+          renderOrder();
+        });
+      });
+      el.querySelectorAll('.order-item__remove').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mods = btn.dataset.mods;
+          order = order.filter(o => !(o.id === btn.dataset.id && o.mods.join(',') === mods));
+          renderOrder();
+        });
+      });
+    }
+
+    // Mode toggle
+    document.getElementById('pickup-btn').addEventListener('click', () => setMode('pickup'));
+    document.getElementById('delivery-btn').addEventListener('click', () => setMode('delivery'));
+
+    function setMode(mode) {
+      orderMode = mode;
+      document.getElementById('pickup-btn').classList.toggle('active', mode === 'pickup');
+      document.getElementById('delivery-btn').classList.toggle('active', mode === 'delivery');
+      document.getElementById('mode-label').textContent = mode === 'pickup' ? 'Pickup · Select a café' : 'Delivery · Enter address';
+      document.getElementById('cafe-select-wrap').style.display = mode === 'pickup' ? '' : 'none';
+      document.getElementById('address-wrap').style.display = mode === 'delivery' ? '' : 'none';
+      document.getElementById('delivery-fee-label').textContent = mode === 'delivery' ? 'Delivery fee' : 'Est. Pickup';
+      renderOrder();
+    }
+
+    // Handle ?cafe= param from cafes page
+    const params = new URLSearchParams(window.location.search);
+    const cafeParam = params.get('cafe');
+    if (cafeParam) {
+      const sel = document.getElementById('of-cafe');
+      for (const opt of sel.options) {
+        if (opt.text.startsWith(cafeParam)) { sel.value = opt.value || opt.text; break; }
+      }
+    }
+
+    // Place Order
+    document.getElementById('place-btn').addEventListener('click', () => {
+      if (order.length === 0) return;
+      const isDelivery = orderMode === 'delivery';
+      const eta = isDelivery ? '35–45 minutes' : '10–15 minutes';
+      document.getElementById('success-title').textContent = isDelivery ? 'Order on its way!' : 'Order Placed!';
+      document.getElementById('success-msg').textContent = isDelivery
+        ? 'Your Lumina order is being prepared and will be with you shortly.'
+        : 'Your order is being prepared. Head to the café when ready.';
+      document.getElementById('success-time').textContent = `Ready in ~${eta}`;
+      document.getElementById('order-success').classList.add('open');
+    });
+
+    function resetOrder() {
+      order = [];
+      renderOrder();
+      document.getElementById('order-success').classList.remove('open');
+    }
+
+    // Render all sections
+    renderMenuSection(MENU.drinks, 'drinks-list');
+    renderMenuSection(MENU.filter, 'filter-list');
+    renderMenuSection(MENU.seasonal, 'seasonal-list');
+    renderMenuSection(MENU.food, 'food-list');
+    setMode('pickup');
+  </script>
+</body>
+</html>

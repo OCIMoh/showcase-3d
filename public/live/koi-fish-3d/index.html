@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CREATE DAILY - Interface Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/live/koi-fish-3d/assets/index-COOLFQ0R.js"></script>
+    <link rel="stylesheet" crossorigin href="/live/koi-fish-3d/assets/index-ejQSadg6.css">
+  </head>
+  <body class="bg-[#8f1009] text-white overflow-hidden select-none m-0 p-0 antialiased">
+<div id="sc3d-live-loader" style="position:fixed;inset:0;z-index:2147483647;background:#08080a;color:#f5f5f0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;transition:opacity 0.45s cubic-bezier(0.22,1,0.36,1),visibility 0.45s;">
+  <div style="font-size:11px;letter-spacing:0.24em;opacity:0.6;">SHOWCASE3D // LIVE BUILD</div>
+  <div style="font-size:15px;letter-spacing:0.14em;font-weight:500;">KOI FISH 3D</div>
+  <div style="width:160px;height:1px;background:rgba(245,245,240,0.16);overflow:hidden;position:relative;">
+    <div id="sc3d-live-bar" style="position:absolute;inset:0;background:#f5f5f0;transform-origin:left;transform:scaleX(0.18);transition:transform 0.35s ease-out;"></div>
+  </div>
+  <div style="font-size:10px;letter-spacing:0.2em;opacity:0.45;">LOADING ASSETS...</div>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('sc3d-live-loader');
+  var bar = document.getElementById('sc3d-live-bar');
+  if (!el) return;
+  var done = false; var p = 0.2;
+  var iv = setInterval(function(){ if (done) return; p = Math.min(0.88, p + 0.08); if (bar) bar.style.transform = 'scaleX(' + p + ')'; }, 180);
+  function dismiss() {
+    if (done) return; done = true; clearInterval(iv);
+    if (bar) bar.style.transform = 'scaleX(1)';
+    setTimeout(function(){ el.style.opacity = '0'; el.style.visibility = 'hidden'; setTimeout(function(){ if (el && el.parentNode) el.parentNode.removeChild(el); }, 480); }, 120);
+  }
+  if (document.readyState === 'complete') { dismiss(); } else { window.addEventListener('load', dismiss, { once: true }); setTimeout(dismiss, 12000); }
+})();
+</script>
+    <div id="root"></div>
+  </body>
+</html>

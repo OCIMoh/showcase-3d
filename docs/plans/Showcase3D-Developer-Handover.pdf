@@ -1,0 +1,675 @@
+%PDF-1.3
+%JOXY-ASCII-SAFE
+1 0 obj
+<<
+/Count 8
+/Kids [3 0 R
+5 0 R
+7 0 R
+9 0 R
+11 0 R
+13 0 R
+15 0 R
+17 0 R]
+/MediaBox [0 0 595.28 841.89]
+/Type /Pages
+>>
+endobj
+2 0 obj
+<<
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+/Pages 1 0 R
+/Type /Catalog
+>>
+endobj
+3 0 obj
+<<
+/Contents 4 0 R
+/Parent 1 0 R
+/Resources 21 0 R
+/Type /Page
+>>
+endobj
+4 0 obj
+<<
+/Length 1454
+>>
+stream
+2 J
+0.57 w
+BT /F1 26.00 Tf ET
+q BT 45.35 672.52 Td 0.0588 0.0588 0.0588 rg (Showcase3D.cloud) Tj ET Q
+BT /F1 16.00 Tf ET
+q BT 45.35 637.25 Td 0.0588 0.0588 0.0588 rg (Developer & Designer Handover) Tj ET Q
+BT /F2 11.00 Tf ET
+q BT 45.35 603.31 Td 0.2353 0.2353 0.2353 rg 0.166 Tw (Full build plan for your 3D showcase website. Includes clear tasks, design rules, hiring flow, and search) Tj ET Q
+q BT 45.35 586.31 Td 0.2353 0.2353 0.2353 rg (plan.) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 547.63 Td 0.2353 0.2353 0.2353 rg (Brand: Showcase3D.cloud) Tj ET Q
+q BT 45.35 532.04 Td 0.2353 0.2353 0.2353 rg (Purpose: Turn interactive 3D website work into paid client projects) Tj ET Q
+q BT 45.35 516.45 Td 0.2353 0.2353 0.2353 rg (Audience: Designer + Developer) Tj ET Q
+q BT 45.35 500.86 Td 0.2353 0.2353 0.2353 rg (Version: 1.3 \(readable text PDF\)) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 461.58 Td 0.2353 0.2353 0.2353 rg (What is inside) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 445.58 Td 0.2353 0.2353 0.2353 rg (-  Part A - Clear tasks for developer and designer) Tj ET Q
+q BT 45.35 429.99 Td 0.2353 0.2353 0.2353 rg (-  Part B - Site map, UI/UX, conversion path) Tj ET Q
+q BT 45.35 414.40 Td 0.2353 0.2353 0.2353 rg (-  Part C - SEO, GEO, and AEO plan) Tj ET Q
+q BT 45.35 398.81 Td 0.2353 0.2353 0.2353 rg (-  Part D - Technical notes, launch checklist, open decisions) Tj ET Q
+BT /F2 8.00 Tf ET
+q BT 284.96 25.95 Td 0.4706 0.4706 0.4706 rg (Page 1) Tj ET Q
+
+endstream
+endobj
+5 0 obj
+<<
+/Contents 6 0 R
+/Parent 1 0 R
+/Resources 22 0 R
+/Type /Page
+>>
+endobj
+6 0 obj
+<<
+/Length 5428
+>>
+stream
+2 J
+0.57 w
+BT /F2 9.00 Tf ET
+q BT 45.35 785.33 Td 0.3529 0.3529 0.3529 rg (Showcase3D.cloud - Developer & Designer Handover) Tj ET Q
+0.7843 0.7843 0.7843 RG
+42.52 788.03 m 552.76 788.03 l S
+0 G
+BT /F1 16.00 Tf ET
+q BT 45.35 753.47 Td 0.0784 0.0784 0.0784 rg (Part A - Clear Tasks) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 729.05 Td 0.1373 0.1373 0.1373 rg (Give this section to your developer and designer first. Each task says what to build and how to know it is finished.) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 700.51 Td 0.1176 0.1176 0.1176 rg (Developer tasks \(DEV-01 to DEV-15\)) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 678.73 Td 0.0588 0.0588 0.0588 rg (DEV-01: Project setup) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 662.43 Td 0.1373 0.1373 0.1373 rg (Build: Create the website project with Astro or Next.js. Connect preview hosting \(Vercel or Netlify\).) Tj ET Q
+q BT 45.35 646.84 Td 0.1373 0.1373 0.1373 rg (Done when: A blank site deploys to a preview URL and the repo is ready for pages.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 624.87 Td 0.0588 0.0588 0.0588 rg (DEV-02: Domain connection) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 608.58 Td 0.1373 0.1373 0.1373 rg (Build: Connect Showcase3D.cloud to hosting. Force HTTPS. Redirect www to the main domain.) Tj ET Q
+q BT 45.35 592.98 Td 0.1373 0.1373 0.1373 rg (Done when: https://showcase3d.cloud loads with a valid lock icon in the browser.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 571.02 Td 0.0588 0.0588 0.0588 rg (DEV-03: Site structure and navigation) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 554.72 Td 0.1373 0.1373 0.1373 rg 1.145 Tw (Build: Build pages: Home, Work, Project detail template, About, Services, Contact. Sticky nav with Hire always) Tj ET Q
+q BT 45.35 539.13 Td 0.1373 0.1373 0.1373 rg (visible.) Tj ET Q
+q BT 45.35 523.54 Td 0.1373 0.1373 0.1373 rg (Done when: Every page is reachable from desktop and mobile menus with no broken links.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 501.57 Td 0.0588 0.0588 0.0588 rg (DEV-04: Homepage layout) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 485.27 Td 0.1373 0.1373 0.1373 rg 0.852 Tw (Build: Implement hero, featured 3D gallery, services summary, three-step process, secondary work, closing hire) Tj ET Q
+q BT 45.35 469.68 Td 0.1373 0.1373 0.1373 rg (section.) Tj ET Q
+q BT 45.35 454.09 Td 0.1373 0.1373 0.1373 rg (Done when: Homepage matches the approved design and loads fast on a phone.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 432.12 Td 0.0588 0.0588 0.0588 rg (DEV-05: Work gallery) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 415.82 Td 0.1373 0.1373 0.1373 rg 0.796 Tw (Build: Build /work with two groups: Featured 3D \(AMC Journey, Koi, Touche, Lumina\) and Client work \(College,) Tj ET Q
+q BT 45.35 400.23 Td 0.1373 0.1373 0.1373 rg (Jimmy Oye\).) Tj ET Q
+q BT 45.35 384.64 Td 0.1373 0.1373 0.1373 rg (Done when: Cards show preview, title, short line, Open live site, and View case.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 362.67 Td 0.0588 0.0588 0.0588 rg (DEV-06: Project detail pages) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 346.37 Td 0.1373 0.1373 0.1373 rg (Build: Build /work/[project] with overview, preview video or stills, live site button, story sections, hire prompt.) Tj ET Q
+q BT 45.35 330.78 Td 0.1373 0.1373 0.1373 rg (Done when: Each featured project has its own page and a working live-site link that opens in a new tab.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 308.81 Td 0.0588 0.0588 0.0588 rg (DEV-07: Preview media \(no live 3D embeds on listings\)) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 292.51 Td 0.1373 0.1373 0.1373 rg (Build: Use muted looping video or strong stills on gallery pages. Never load multiple live 3D sites on one page.) Tj ET Q
+q BT 45.35 276.92 Td 0.1373 0.1373 0.1373 rg (Done when: Gallery pages stay smooth on mobile. Live demos only open via external links.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 254.95 Td 0.0588 0.0588 0.0588 rg (DEV-08: About and Services pages) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 238.65 Td 0.1373 0.1373 0.1373 rg (Build: About: studio story, quick facts, who you work with. Services: packages, timelines, FAQ with clear answers.) Tj ET Q
+q BT 45.35 223.06 Td 0.1373 0.1373 0.1373 rg (Done when: Both pages are readable, have one clear main button, and match brand tone.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 201.09 Td 0.0588 0.0588 0.0588 rg (DEV-09: Contact / Hire form) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 184.80 Td 0.1373 0.1373 0.1373 rg 0.882 Tw (Build: Fields: name, work email, company, optional site link, project type, budget range, notes. Spam honeypot.) Tj ET Q
+q BT 45.35 169.20 Td 0.1373 0.1373 0.1373 rg (Email delivery.) Tj ET Q
+q BT 45.35 153.61 Td 0.1373 0.1373 0.1373 rg 0.024 Tw (Done when: Test submit arrives in the studio inbox within about one minute and shows a success message on the) Tj ET Q
+q BT 45.35 138.02 Td 0.1373 0.1373 0.1373 rg (page.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 116.06 Td 0.0588 0.0588 0.0588 rg (DEV-10: SEO basics) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 99.76 Td 0.1373 0.1373 0.1373 rg 0.180 Tw (Build: Unique title and meta description per page. One H1 per page. Clean URLs. Alt text on images. sitemap.xml) Tj ET Q
+q BT 45.35 84.17 Td 0.1373 0.1373 0.1373 rg (and robots.txt.) Tj ET Q
+q BT 45.35 68.58 Td 0.1373 0.1373 0.1373 rg (Done when: View page source shows correct titles; /sitemap.xml and /robots.txt both load.) Tj ET Q
+BT /F2 8.00 Tf ET
+q BT 284.96 25.95 Td 0.4706 0.4706 0.4706 rg (Page 2) Tj ET Q
+
+endstream
+endobj
+7 0 obj
+<<
+/Contents 8 0 R
+/Parent 1 0 R
+/Resources 23 0 R
+/Type /Page
+>>
+endobj
+8 0 obj
+<<
+/Length 4709
+>>
+stream
+2 J
+0.57 w
+BT /F2 9.00 Tf ET
+q BT 45.35 785.33 Td 0.3529 0.3529 0.3529 rg (Showcase3D.cloud - Developer & Designer Handover) Tj ET Q
+0.7843 0.7843 0.7843 RG
+42.52 788.03 m 552.76 788.03 l S
+0 G
+BT /F1 10.00 Tf ET
+q BT 45.35 759.52 Td 0.0588 0.0588 0.0588 rg (DEV-11: Structured data \(GEO / AEO helpers\)) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 743.22 Td 0.1373 0.1373 0.1373 rg 1.365 Tw (Build: Add Organization + WebSite schema sitewide. FAQ and Service schema on Services. CreativeWork on) Tj ET Q
+q BT 45.35 727.63 Td 0.1373 0.1373 0.1373 rg (project pages.) Tj ET Q
+q BT 45.35 712.04 Td 0.1373 0.1373 0.1373 rg (Done when: Schema validates in a structured data tester with no critical errors.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 690.07 Td 0.0588 0.0588 0.0588 rg (DEV-12: Social share images) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 673.77 Td 0.1373 0.1373 0.1373 rg (Build: Open Graph images \(1200x630\) for home and each project case study.) Tj ET Q
+q BT 45.35 658.18 Td 0.1373 0.1373 0.1373 rg (Done when: Sharing a link on LinkedIn or X shows title, description, and a real preview image.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 636.21 Td 0.0588 0.0588 0.0588 rg (DEV-13: Analytics) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 619.91 Td 0.1373 0.1373 0.1373 rg (Build: Add lightweight analytics \(Plausible, Fathom, or carefully configured GA4\).) Tj ET Q
+q BT 45.35 604.32 Td 0.1373 0.1373 0.1373 rg (Done when: A test visit appears in the analytics dashboard.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 582.35 Td 0.0588 0.0588 0.0588 rg (DEV-14: Performance pass) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 566.06 Td 0.1373 0.1373 0.1373 rg 0.218 Tw (Build: Homepage initial code under about 1 MB before videos. Target Lighthouse 90+ on mobile for Performance,) Tj ET Q
+q BT 45.35 550.46 Td 0.1373 0.1373 0.1373 rg (Accessibility, Best Practices.) Tj ET Q
+q BT 45.35 534.87 Td 0.1373 0.1373 0.1373 rg (Done when: Mobile Lighthouse report meets targets and pages do not freeze.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 512.91 Td 0.0588 0.0588 0.0588 rg (DEV-15: Launch QA) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 496.61 Td 0.1373 0.1373 0.1373 rg 3.247 Tw (Build: Check all links, forms, browsers \(Chrome, Safari, Firefox, Edge\), and iOS/Android. Confirm secure) Tj ET Q
+q BT 45.35 481.02 Td 0.1373 0.1373 0.1373 rg (attributes on external demo links.) Tj ET Q
+q BT 45.35 465.43 Td 0.1373 0.1373 0.1373 rg (Done when: Founder signs off a short QA checklist with zero blockers.) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 434.05 Td 0.1176 0.1176 0.1176 rg (Designer tasks \(DES-01 to DES-05\)) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 412.28 Td 0.0588 0.0588 0.0588 rg (DES-01: Brand foundations) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 395.98 Td 0.1373 0.1373 0.1373 rg (Build: Colors, type scale, spacing, button styles, focus states. Calm gallery mood. Work is the color, not neon UI.) Tj ET Q
+q BT 45.35 380.39 Td 0.1373 0.1373 0.1373 rg (Done when: Figma foundation page approved by founder.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 358.42 Td 0.0588 0.0588 0.0588 rg (DES-02: Homepage high-fidelity) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 342.12 Td 0.1373 0.1373 0.1373 rg 0.939 Tw (Build: Desktop 1440 and mobile 390. Hero: brand, one headline, one support line, one main button, one strong) Tj ET Q
+q BT 45.35 326.53 Td 0.1373 0.1373 0.1373 rg (visual. No card clutter in first screen.) Tj ET Q
+q BT 45.35 310.94 Td 0.1373 0.1373 0.1373 rg (Done when: Mockups approved; motion notes included.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 288.97 Td 0.0588 0.0588 0.0588 rg (DES-03: Work and project templates) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 272.67 Td 0.1373 0.1373 0.1373 rg (Build: Gallery cards and full project detail layouts for desktop and mobile.) Tj ET Q
+q BT 45.35 257.08 Td 0.1373 0.1373 0.1373 rg (Done when: Designer handoff includes all card and detail states.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 235.11 Td 0.0588 0.0588 0.0588 rg (DES-04: About, Services, Contact) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 218.81 Td 0.1373 0.1373 0.1373 rg (Build: Layouts for About, Services \(with FAQ open/closed\), Contact \(default + success\).) Tj ET Q
+q BT 45.35 203.22 Td 0.1373 0.1373 0.1373 rg (Done when: All three page sets ready in Figma.) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 181.25 Td 0.0588 0.0588 0.0588 rg (DES-05: Icons and motion guide) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 164.95 Td 0.1373 0.1373 0.1373 rg (Build: Favicon, app icon, short motion guide \(hover, drawer\). Respect reduced-motion preference.) Tj ET Q
+q BT 45.35 149.36 Td 0.1373 0.1373 0.1373 rg (Done when: Assets exported and motion note attached.) Tj ET Q
+BT /F2 8.00 Tf ET
+q BT 284.96 25.95 Td 0.4706 0.4706 0.4706 rg (Page 3) Tj ET Q
+
+endstream
+endobj
+9 0 obj
+<<
+/Contents 10 0 R
+/Parent 1 0 R
+/Resources 24 0 R
+/Type /Page
+>>
+endobj
+10 0 obj
+<<
+/Length 4758
+>>
+stream
+2 J
+0.57 w
+BT /F2 9.00 Tf ET
+q BT 45.35 785.33 Td 0.3529 0.3529 0.3529 rg (Showcase3D.cloud - Developer & Designer Handover) Tj ET Q
+0.7843 0.7843 0.7843 RG
+42.52 788.03 m 552.76 788.03 l S
+0 G
+BT /F1 16.00 Tf ET
+q BT 45.35 753.47 Td 0.0784 0.0784 0.0784 rg (Part B - Product, UI/UX, and Hiring Path) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 718.93 Td 0.1176 0.1176 0.1176 rg (1. Purpose and success) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 697.87 Td 0.1373 0.1373 0.1373 rg 1.071 Tw (Showcase3D.cloud proves what interactive 3D websites can feel like, and turns that proof into paid work. Ideal) Tj ET Q
+q BT 45.35 682.28 Td 0.1373 0.1373 0.1373 rg (clients are brand leaders, agency producers, and founders who want a site that feels memorable, not flat.) Tj ET Q
+q BT 45.35 663.85 Td 0.1373 0.1373 0.1373 rg 2.004 Tw (A successful visit: \(1\) credibility in about five seconds, \(2\) easy browsing of best work, \(3\) clear trust about) Tj ET Q
+q BT 45.35 648.26 Td 0.1373 0.1373 0.1373 rg (process and timeline, \(4\) a quote request or intro call.) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 619.72 Td 0.1176 0.1176 0.1176 rg (2. Site map) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 593.39 Td 0.1569 0.1569 0.1569 rg (Home \(/\)) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 574.56 Td 0.1373 0.1373 0.1373 rg (-  Hero, featured gallery, services summary, three-step process, secondary client work, hire footer.) Tj ET Q
+q BT 45.35 558.12 Td 0.1373 0.1373 0.1373 rg (-  Main button: Hire the Studio) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 536.42 Td 0.1569 0.1569 0.1569 rg (Work \(/work\)) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 517.58 Td 0.1373 0.1373 0.1373 rg (-  Featured 3D: AMC Journey, Koi Create Daily, Touche, Lumina) Tj ET Q
+q BT 45.35 501.14 Td 0.1373 0.1373 0.1373 rg (-  Client and web solutions: Universal College Patran, Jimmy Oye) Tj ET Q
+q BT 45.35 484.70 Td 0.1373 0.1373 0.1373 rg (-  Main button: Discuss a Custom Build) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 463.00 Td 0.1569 0.1569 0.1569 rg (Project detail \(/work/[name]\)) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 444.17 Td 0.1373 0.1373 0.1373 rg (-  Overview, preview media, Launch Live Website, challenge/design/build story, hire prompt) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 422.46 Td 0.1569 0.1569 0.1569 rg (About \(/about\)) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 403.63 Td 0.1373 0.1373 0.1373 rg (-  Who you are, craft philosophy, who you work with. Button: Schedule an Intro Call) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 381.93 Td 0.1569 0.1569 0.1569 rg (Services \(/services\)) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 363.09 Td 0.1373 0.1373 0.1373 rg (-  Packages, timelines, FAQs. Button: Get a Project Estimate) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 341.39 Td 0.1569 0.1569 0.1569 rg (Contact \(/contact\)) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 322.56 Td 0.1373 0.1373 0.1373 rg (-  Short form, response promise within one business day, optional booking link. Button: Send Project Brief) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 296.01 Td 0.1176 0.1176 0.1176 rg (3. UI and UX direction) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 274.94 Td 0.1373 0.1373 0.1373 rg 0.517 Tw (Mood: calm contemporary gallery. Spacious, confident, dark or warm monochrome. Let the 3D work be the color) Tj ET Q
+q BT 45.35 259.35 Td 0.1373 0.1373 0.1373 rg (and energy. Avoid neon overload and busy dashboard looks.) Tj ET Q
+q BT 45.35 240.92 Td 0.1373 0.1373 0.1373 rg (-  Desktop: generous space, clean grid, sticky nav with Hire always visible.) Tj ET Q
+q BT 45.35 224.48 Td 0.1373 0.1373 0.1373 rg (-  Phone: one column, large tap targets, readable text.) Tj ET Q
+q BT 45.35 208.04 Td 0.1373 0.1373 0.1373 rg (-  Hero: Showcase3D brand, one headline, one short line, one CTA, one strong visual.) Tj ET Q
+q BT 45.35 191.60 Td 0.1373 0.1373 0.1373 rg (-  Gallery cards: preview, title, one benefit sentence, Open live site, View case.) Tj ET Q
+q BT 45.35 175.16 Td 0.1373 0.1373 0.1373 rg (-  Motion: subtle fade and hover only. Honor reduce-motion settings.) Tj ET Q
+q BT 45.35 158.72 Td 0.1373 0.1373 0.1373 rg (-  Critical: do not load several live 3D sites on one page. Use previews. Open live builds in a new tab.) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 132.16 Td 0.1176 0.1176 0.1176 rg (4. How clients hire you) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 111.09 Td 0.1373 0.1373 0.1373 rg 0.642 Tw (1\) Discover the site. 2\) Preview flagship work and open live demos. 3\) Read process and services. 4\) Click Hire) Tj ET Q
+q BT 45.35 95.50 Td 0.1373 0.1373 0.1373 rg (Us. 5\) Submit a brief or book a call; reply within one business day.) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 71.82 Td 0.1569 0.1569 0.1569 rg (Contact form fields) Tj ET Q
+BT /F2 8.00 Tf ET
+q BT 284.96 25.95 Td 0.4706 0.4706 0.4706 rg (Page 4) Tj ET Q
+
+endstream
+endobj
+11 0 obj
+<<
+/Contents 12 0 R
+/Parent 1 0 R
+/Resources 25 0 R
+/Type /Page
+>>
+endobj
+12 0 obj
+<<
+/Length 3344
+>>
+stream
+2 J
+0.57 w
+BT /F2 9.00 Tf ET
+q BT 45.35 785.33 Td 0.3529 0.3529 0.3529 rg (Showcase3D.cloud - Developer & Designer Handover) Tj ET Q
+0.7843 0.7843 0.7843 RG
+42.52 788.03 m 552.76 788.03 l S
+0 G
+BT /F2 10.00 Tf ET
+q BT 45.35 760.23 Td 0.1373 0.1373 0.1373 rg (-  Full name \(required\)) Tj ET Q
+q BT 45.35 743.79 Td 0.1373 0.1373 0.1373 rg (-  Work email \(required\)) Tj ET Q
+q BT 45.35 727.35 Td 0.1373 0.1373 0.1373 rg (-  Company or brand \(required\)) Tj ET Q
+q BT 45.35 710.91 Td 0.1373 0.1373 0.1373 rg (-  Current website link \(optional\)) Tj ET Q
+q BT 45.35 694.46 Td 0.1373 0.1373 0.1373 rg (-  Project type: New 3D Website / Interactive Product Showcase / Agency Collaboration / Other) Tj ET Q
+q BT 45.35 678.02 Td 0.1373 0.1373 0.1373 rg (-  Budget: Under $5,000 / $5,000-$15,000 / $15,000+ / Need Advice) Tj ET Q
+q BT 45.35 661.58 Td 0.1373 0.1373 0.1373 rg (-  Project notes \(required\)) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 639.88 Td 0.1569 0.1569 0.1569 rg (Trust builders) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 621.05 Td 0.1373 0.1373 0.1373 rg 0.775 Tw (-  Three-step timeline: Discovery and art direction \(weeks 1-2\), Prototyping \(weeks 3-4\), Polish and optimization) Tj ET Q
+q BT 45.35 605.46 Td 0.1373 0.1373 0.1373 rg (\(weeks 5-6\).) Tj ET Q
+q BT 45.35 589.02 Td 0.1373 0.1373 0.1373 rg (-  Deliverables: responsive design, cross-device testing, fast loading, production-ready code.) Tj ET Q
+q BT 45.35 572.58 Td 0.1373 0.1373 0.1373 rg (-  Near each project: soft invite to ask about building something similar.) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 546.02 Td 0.1176 0.1176 0.1176 rg (5. Homepage content outline) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 524.95 Td 0.1373 0.1373 0.1373 rg (Brand: Showcase3D.cloud) Tj ET Q
+q BT 45.35 506.53 Td 0.1373 0.1373 0.1373 rg 0.758 Tw (Headline options \(founder picks one\): Interactive 3D web experiences, built to explore. / Step inside the modern) Tj ET Q
+q BT 45.35 490.94 Td 0.1373 0.1373 0.1373 rg (web. / Where digital spaces come to life.) Tj ET Q
+q BT 45.35 472.51 Td 0.1373 0.1373 0.1373 rg 1.513 Tw (Support line: We design and build bespoke, high-performance 3D websites that turn ordinary brand visits into) Tj ET Q
+q BT 45.35 456.92 Td 0.1373 0.1373 0.1373 rg (unforgettable interactive spaces.) Tj ET Q
+q BT 45.35 438.50 Td 0.1373 0.1373 0.1373 rg (Buttons: Start a Project | Explore Selected Work) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 414.81 Td 0.1569 0.1569 0.1569 rg (Featured projects) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 395.98 Td 0.1373 0.1373 0.1373 rg (-  AMC Journey - https://amc-journey.vercel.app/) Tj ET Q
+q BT 45.35 379.54 Td 0.1373 0.1373 0.1373 rg (-  Koi Create Daily - https://koi-create-daily.vercel.app/) Tj ET Q
+q BT 45.35 363.09 Td 0.1373 0.1373 0.1373 rg (-  Touche - https://touche-chi.vercel.app/) Tj ET Q
+q BT 45.35 346.65 Td 0.1373 0.1373 0.1373 rg (-  Lumina - https://lumina-theta-green.vercel.app/) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 324.95 Td 0.1569 0.1569 0.1569 rg (Secondary work) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 306.12 Td 0.1373 0.1373 0.1373 rg (-  Universal College Patran - https://universal-college-patran.vercel.app/) Tj ET Q
+q BT 45.35 289.68 Td 0.1373 0.1373 0.1373 rg (-  Jimmy Oye - https://jimmy-oye.vercel.app/) Tj ET Q
+BT /F2 8.00 Tf ET
+q BT 284.96 25.95 Td 0.4706 0.4706 0.4706 rg (Page 5) Tj ET Q
+
+endstream
+endobj
+13 0 obj
+<<
+/Contents 14 0 R
+/Parent 1 0 R
+/Resources 26 0 R
+/Type /Page
+>>
+endobj
+14 0 obj
+<<
+/Length 3781
+>>
+stream
+2 J
+0.57 w
+BT /F2 9.00 Tf ET
+q BT 45.35 785.33 Td 0.3529 0.3529 0.3529 rg (Showcase3D.cloud - Developer & Designer Handover) Tj ET Q
+0.7843 0.7843 0.7843 RG
+42.52 788.03 m 552.76 788.03 l S
+0 G
+BT /F1 16.00 Tf ET
+q BT 45.35 753.47 Td 0.0784 0.0784 0.0784 rg (Part C - SEO, GEO, and AEO) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 718.93 Td 0.1176 0.1176 0.1176 rg (6. SEO \(search engines\)) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 697.87 Td 0.1373 0.1373 0.1373 rg 1.384 Tw (Target phrases people actually hire for, such as: interactive 3D web design studio; hire Three.js developer for) Tj ET Q
+q BT 45.35 682.28 Td 0.1373 0.1373 0.1373 rg (website; custom WebGL website development; 3D product visualizer website agency.) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 658.59 Td 0.1569 0.1569 0.1569 rg (Example meta titles) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 639.76 Td 0.1373 0.1373 0.1373 rg (-  Home: Showcase3D.cloud - Custom Interactive 3D Websites and Spatial Web Design) Tj ET Q
+q BT 45.35 623.32 Td 0.1373 0.1373 0.1373 rg (-  Work: Selected 3D Web Projects and Case Studies - Showcase3D.cloud) Tj ET Q
+q BT 45.35 606.87 Td 0.1373 0.1373 0.1373 rg (-  Services: Custom 3D Web Development and Creative Technology - Showcase3D.cloud) Tj ET Q
+q BT 45.35 590.43 Td 0.1373 0.1373 0.1373 rg (-  Contact: Hire Showcase3D.cloud - Start Your Interactive 3D Web Project) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 568.73 Td 0.1569 0.1569 0.1569 rg (On-page rules) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 549.90 Td 0.1373 0.1373 0.1373 rg (-  Exactly one H1 per page. H2 for major sections. H3 for project or service names. Do not skip levels.) Tj ET Q
+q BT 45.35 533.46 Td 0.1373 0.1373 0.1373 rg (-  Useful alt text that describes what is shown.) Tj ET Q
+q BT 45.35 517.02 Td 0.1373 0.1373 0.1373 rg (-  Clean URLs: /work, /work/amc-journey, /services, /about, /contact.) Tj ET Q
+q BT 45.35 500.58 Td 0.1373 0.1373 0.1373 rg (-  sitemap.xml and robots.txt required.) Tj ET Q
+q BT 45.35 484.13 Td 0.1373 0.1373 0.1373 rg (-  Every project card links to its case study; every case study links to services and contact.) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 457.58 Td 0.1176 0.1176 0.1176 rg (7. GEO \(so AI assistants describe you correctly\)) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 436.51 Td 0.1373 0.1373 0.1373 rg (Put clear facts on About that tools can quote without guessing.) Tj ET Q
+q BT 45.35 418.09 Td 0.1373 0.1373 0.1373 rg (-  Studio Name: Showcase3D.cloud) Tj ET Q
+q BT 45.35 401.65 Td 0.1373 0.1373 0.1373 rg (-  Specialty: Custom interactive 3D and WebGL websites) Tj ET Q
+q BT 45.35 385.20 Td 0.1373 0.1373 0.1373 rg (-  Tech focus: Three.js, WebGL, responsive interactive front-ends) Tj ET Q
+q BT 45.35 368.76 Td 0.1373 0.1373 0.1373 rg (-  Clients: agencies, brands, product startups, institutions) Tj ET Q
+q BT 45.35 352.32 Td 0.1373 0.1373 0.1373 rg (-  Availability: worldwide remote) Tj ET Q
+q BT 45.35 335.88 Td 0.1373 0.1373 0.1373 rg 0.249 Tw (Always use the same public name: Showcase3D.cloud or Showcase3D Studio. Developer adds Organization and) Tj ET Q
+q BT 45.35 320.29 Td 0.1373 0.1373 0.1373 rg (WebSite schema.) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 291.75 Td 0.1176 0.1176 0.1176 rg (8. AEO \(short answers in search\)) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 270.69 Td 0.1373 0.1373 0.1373 rg 1.721 Tw (Put a two-sentence direct answer at the top of service FAQs before longer detail. Keep How We Work as a) Tj ET Q
+q BT 45.35 255.09 Td 0.1373 0.1373 0.1373 rg 0.737 Tw (numbered list. Include a simple comparison of standard websites vs interactive 3D websites. Add FAQ, Service,) Tj ET Q
+q BT 45.35 239.50 Td 0.1373 0.1373 0.1373 rg (and CreativeWork schema where they belong.) Tj ET Q
+BT /F2 8.00 Tf ET
+q BT 284.96 25.95 Td 0.4706 0.4706 0.4706 rg (Page 6) Tj ET Q
+
+endstream
+endobj
+15 0 obj
+<<
+/Contents 16 0 R
+/Parent 1 0 R
+/Resources 27 0 R
+/Type /Page
+>>
+endobj
+16 0 obj
+<<
+/Length 4300
+>>
+stream
+2 J
+0.57 w
+BT /F2 9.00 Tf ET
+q BT 45.35 785.33 Td 0.3529 0.3529 0.3529 rg (Showcase3D.cloud - Developer & Designer Handover) Tj ET Q
+0.7843 0.7843 0.7843 RG
+42.52 788.03 m 552.76 788.03 l S
+0 G
+BT /F1 16.00 Tf ET
+q BT 45.35 753.47 Td 0.0784 0.0784 0.0784 rg (Part D - Build Notes, Launch, Decisions) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 718.93 Td 0.1176 0.1176 0.1176 rg (9. Technical notes) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 697.87 Td 0.1373 0.1373 0.1373 rg (-  Framework: Astro or Next.js \(App Router\). Astro is great if most pages are content-first.) Tj ET Q
+q BT 45.35 681.43 Td 0.1373 0.1373 0.1373 rg (-  Hosting: Vercel or Netlify + Showcase3D.cloud + HTTPS.) Tj ET Q
+q BT 45.35 664.98 Td 0.1373 0.1373 0.1373 rg (-  Do not import live Three.js scenes onto home or archive pages.) Tj ET Q
+q BT 45.35 648.54 Td 0.1373 0.1373 0.1373 rg (-  Preview videos: compressed MP4/WebM, muted, playsinline, with a poster still.) Tj ET Q
+q BT 45.35 632.10 Td 0.1373 0.1373 0.1373 rg (-  Forms: Formspree, Resend, Basin, or similar. Validate inputs. Honeypot for spam.) Tj ET Q
+q BT 45.35 615.66 Td 0.1373 0.1373 0.1373 rg (-  Analytics: privacy-friendly and light.) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 589.11 Td 0.1176 0.1176 0.1176 rg (10. Designer deliverables checklist) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 568.04 Td 0.1373 0.1373 0.1373 rg (-  [ ] Typography and color foundation) Tj ET Q
+q BT 45.35 551.60 Td 0.1373 0.1373 0.1373 rg (-  [ ] Button and component library with all states) Tj ET Q
+q BT 45.35 535.16 Td 0.1373 0.1373 0.1373 rg (-  [ ] Homepage desktop and mobile mockups) Tj ET Q
+q BT 45.35 518.72 Td 0.1373 0.1373 0.1373 rg (-  [ ] Work index desktop and mobile) Tj ET Q
+q BT 45.35 502.28 Td 0.1373 0.1373 0.1373 rg (-  [ ] Project detail template desktop and mobile) Tj ET Q
+q BT 45.35 485.83 Td 0.1373 0.1373 0.1373 rg (-  [ ] About, Services \(FAQ states\), Contact \(success state\)) Tj ET Q
+q BT 45.35 469.39 Td 0.1373 0.1373 0.1373 rg (-  [ ] Motion and interaction guide) Tj ET Q
+q BT 45.35 452.95 Td 0.1373 0.1373 0.1373 rg (-  [ ] Favicon and app icons) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 426.40 Td 0.1176 0.1176 0.1176 rg (11. Developer deliverables checklist) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 405.33 Td 0.1373 0.1373 0.1373 rg (-  [ ] All six core pages built and responsive) Tj ET Q
+q BT 45.35 388.89 Td 0.1373 0.1373 0.1373 rg (-  [ ] Easy content setup so project cards can be updated without hard coding) Tj ET Q
+q BT 45.35 372.45 Td 0.1373 0.1373 0.1373 rg (-  [ ] Working live links for all six projects) Tj ET Q
+q BT 45.35 356.01 Td 0.1373 0.1373 0.1373 rg (-  [ ] Titles, descriptions, Open Graph, and schemas) Tj ET Q
+q BT 45.35 339.57 Td 0.1373 0.1373 0.1373 rg (-  [ ] sitemap.xml and robots.txt) Tj ET Q
+q BT 45.35 323.13 Td 0.1373 0.1373 0.1373 rg (-  [ ] Working contact pipeline with success state) Tj ET Q
+q BT 45.35 306.69 Td 0.1373 0.1373 0.1373 rg (-  [ ] Mobile Lighthouse 90+ with no freezes) Tj ET Q
+q BT 45.35 290.24 Td 0.1373 0.1373 0.1373 rg (-  [ ] Domain and SSL live on Showcase3D.cloud) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 263.69 Td 0.1176 0.1176 0.1176 rg (12. Launch checklist) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 237.36 Td 0.1569 0.1569 0.1569 rg (Before launch) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 218.53 Td 0.1373 0.1373 0.1373 rg (-  No broken links) Tj ET Q
+q BT 45.35 202.09 Td 0.1373 0.1373 0.1373 rg (-  External demos open correctly with secure link attributes) Tj ET Q
+q BT 45.35 185.65 Td 0.1373 0.1373 0.1373 rg (-  Form tested on desktop and phone) Tj ET Q
+q BT 45.35 169.20 Td 0.1373 0.1373 0.1373 rg (-  Checked on major browsers and mobile devices) Tj ET Q
+q BT 45.35 152.76 Td 0.1373 0.1373 0.1373 rg (-  Social share previews look correct) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 131.06 Td 0.1569 0.1569 0.1569 rg (Launch day) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 112.23 Td 0.1373 0.1373 0.1373 rg (-  Point DNS for Showcase3D.cloud) Tj ET Q
+q BT 45.35 95.79 Td 0.1373 0.1373 0.1373 rg (-  Submit sitemap to Google Search Console and Bing) Tj ET Q
+q BT 45.35 79.35 Td 0.1373 0.1373 0.1373 rg (-  Confirm analytics sees visits) Tj ET Q
+BT /F1 11.00 Tf ET
+q BT 45.35 57.65 Td 0.1569 0.1569 0.1569 rg (First 30 days) Tj ET Q
+BT /F2 8.00 Tf ET
+q BT 284.96 25.95 Td 0.4706 0.4706 0.4706 rg (Page 7) Tj ET Q
+
+endstream
+endobj
+17 0 obj
+<<
+/Contents 18 0 R
+/Parent 1 0 R
+/Resources 28 0 R
+/Type /Page
+>>
+endobj
+18 0 obj
+<<
+/Length 1763
+>>
+stream
+2 J
+0.57 w
+BT /F2 9.00 Tf ET
+q BT 45.35 785.33 Td 0.3529 0.3529 0.3529 rg (Showcase3D.cloud - Developer & Designer Handover) Tj ET Q
+0.7843 0.7843 0.7843 RG
+42.52 788.03 m 552.76 788.03 l S
+0 G
+BT /F2 10.00 Tf ET
+q BT 45.35 760.23 Td 0.1373 0.1373 0.1373 rg (-  Week 1: announce launch) Tj ET Q
+q BT 45.35 743.79 Td 0.1373 0.1373 0.1373 rg (-  Week 2: publish two deep case writeups \(AMC Journey and Touche\)) Tj ET Q
+q BT 45.35 727.35 Td 0.1373 0.1373 0.1373 rg (-  Week 3: review where visitors drop off; adjust buttons or form) Tj ET Q
+q BT 45.35 710.91 Td 0.1373 0.1373 0.1373 rg (-  Week 4: add three new FAQ answers from real sales calls) Tj ET Q
+BT /F1 13.00 Tf ET
+q BT 45.35 684.35 Td 0.1176 0.1176 0.1176 rg (13. Open decisions for the founder) Tj ET Q
+BT /F2 10.00 Tf ET
+q BT 45.35 663.28 Td 0.1373 0.1373 0.1373 rg (Confirm these before final polish:) Tj ET Q
+q BT 45.35 644.86 Td 0.1373 0.1373 0.1373 rg (-  1. Tagline: Option A, B, or C) Tj ET Q
+q BT 45.35 628.42 Td 0.1373 0.1373 0.1373 rg (-  2. City name vs remote worldwide studio) Tj ET Q
+q BT 45.35 611.98 Td 0.1373 0.1373 0.1373 rg (-  3. Contact form only vs calendar booking link) Tj ET Q
+q BT 45.35 595.54 Td 0.1373 0.1373 0.1373 rg (-  4. Public starting prices vs private quotes) Tj ET Q
+q BT 45.35 579.09 Td 0.1373 0.1373 0.1373 rg (-  5. Confirm current Vercel demo links may be shown publicly) Tj ET Q
+BT /F1 10.00 Tf ET
+q BT 45.35 544.94 Td 0.1373 0.1373 0.1373 rg 0.520 Tw (This document is the Version 1 source of truth for Showcase3D.cloud. After the five decisions above are) Tj ET Q
+q BT 45.35 527.93 Td 0.1373 0.1373 0.1373 rg (locked, designer and developer can build without guesswork.) Tj ET Q
+BT /F2 8.00 Tf ET
+q BT 284.96 25.95 Td 0.4706 0.4706 0.4706 rg (Page 8) Tj ET Q
+
+endstream
+endobj
+19 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+20 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+21 0 obj
+<<
+/Font <</F1 19 0 R
+/F2 20 0 R>>
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+>>
+endobj
+22 0 obj
+<<
+/Font <</F1 19 0 R
+/F2 20 0 R>>
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+>>
+endobj
+23 0 obj
+<<
+/Font <</F1 19 0 R
+/F2 20 0 R>>
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+>>
+endobj
+24 0 obj
+<<
+/Font <</F1 19 0 R
+/F2 20 0 R>>
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+>>
+endobj
+25 0 obj
+<<
+/Font <</F1 19 0 R
+/F2 20 0 R>>
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+>>
+endobj
+26 0 obj
+<<
+/Font <</F1 19 0 R
+/F2 20 0 R>>
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+>>
+endobj
+27 0 obj
+<<
+/Font <</F1 19 0 R
+/F2 20 0 R>>
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+>>
+endobj
+28 0 obj
+<<
+/Font <</F1 19 0 R
+/F2 20 0 R>>
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+>>
+endobj
+29 0 obj
+<<
+/CreationDate (D:20261104104627Z)
+>>
+endobj
+xref
+0 30
+0000000000 65535 f 
+0000000015 00000 n 
+0000000148 00000 n 
+0000000251 00000 n 
+0000000332 00000 n 
+0000001838 00000 n 
+0000001919 00000 n 
+0000007399 00000 n 
+0000007480 00000 n 
+0000012241 00000 n 
+0000012323 00000 n 
+0000017134 00000 n 
+0000017217 00000 n 
+0000020614 00000 n 
+0000020697 00000 n 
+0000024531 00000 n 
+0000024614 00000 n 
+0000028967 00000 n 
+0000029050 00000 n 
+0000030866 00000 n 
+0000030969 00000 n 
+0000031067 00000 n 
+0000031167 00000 n 
+0000031267 00000 n 
+0000031367 00000 n 
+0000031467 00000 n 
+0000031567 00000 n 
+0000031667 00000 n 
+0000031767 00000 n 
+0000031867 00000 n 
+trailer
+<<
+/Size 30
+/Root 2 0 R
+/Info 29 0 R
+/ID [<D0478C52D9BD70DF9C7BE1B647E9F4E8><D0478C52D9BD70DF9C7BE1B647E9F4E8>]
+>>
+startxref
+31923
+%%EOF

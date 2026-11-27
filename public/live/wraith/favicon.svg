@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Dark Basalt Roundel -->
+  <rect width="64" height="64" rx="14" fill="#090c0e"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  
+  <!-- Forged Drop-Point Bushcraft Blade Mark -->
+  <!-- Blade Body (Titanium Bone White) -->
+  <path d="M32 9C32 9 37 18 39 28C40 33 39 43 39 43H25C25 43 24 33 25 28C27 18 32 9 32 9Z" fill="#edebe4"/>
+  
+  <!-- Chisel Bevel Spine Facet (Warm Hearth Ember) -->
+  <path d="M32 9L39 28C37 32 35 38 32 43V9Z" fill="#cf6924"/>
+  
+  <!-- Mosaic Handle Pin -->
+  <circle cx="32" cy="51" r="3" fill="#cf6924" stroke="#edebe4" stroke-width="1"/>
+</svg>
+

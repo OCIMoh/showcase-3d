@@ -1,0 +1,41 @@
+1:"$Sreact.fragment"
+2:"static/chunks/c15bf2b0-182b384b62e205ff.js"
+3:"static/chunks/756-0c7f280d518f00be.js"
+4:"static/chunks/18-c09f55c4fe18cdd3.js"
+5:"static/chunks/911-031767b3eb49f050.js"
+6:"static/chunks/689-af016399a1eb8d05.js"
+7:"static/chunks/474-a645bbce98b679ce.js"
+8:"static/chunks/app/layout-803b8b10d1e85ecf.js"
+9:I[9295,["592","$2","756","$3","18","$4","911","$5","689","$6","474","$7","177","$8"],"default"]
+a:I[7121,[],""]
+b:"static/chunks/app/template-d8545a4d5718e86d.js"
+c:I[9269,["397","$b"],"default"]
+d:I[4581,[],""]
+e:"static/chunks/772-27d554dfaf92cafb.js"
+f:"static/chunks/667-ae877db73881dcab.js"
+10:"static/chunks/app/not-found-83eea727fc9a017c.js"
+11:I[7145,["756","$3","772","$e","667","$f","345","$10"],"default"]
+12:I[908,["592","$2","756","$3","18","$4","911","$5","689","$6","474","$7","177","$8"],"default"]
+16:"static/chunks/573-e4aad0f36c2366b1.js"
+17:"static/chunks/945-1606c5d2e5ed6ba0.js"
+18:"static/chunks/app/about/page-127434bbc22274b8.js"
+19:I[7297,["756","$3","772","$e","18","$4","667","$f","474","$7","573","$16","945","$17","220","$18"],"default"]
+1a:I[484,[],"OutletBoundary"]
+1b:"$Sreact.suspense"
+1d:"ViewportBoundary"
+1e:I[484,[],"$1d"]
+20:"MetadataBoundary"
+21:I[484,[],"$20"]
+23:I[7123,[],"default",1]
+:HL["/live/universal-college/_next/static/css/ecb666dbc31f466c.css","style"]
+:HL["/live/universal-college/_next/static/css/ebfa7ac860da9ded.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200","style"]
+14:X
+15:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L19",null,{}],null,["$","$L1a",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]]}],"p":false,"v":null}}]]
+13:[["children",{"s":"about","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Ld",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$14"},"c":"$Q15"}]]
+0:{"P":null,"c":["","about",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/live/universal-college/_next/static/css/ecb666dbc31f466c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/live/universal-college/_next/static/css/ebfa7ac860da9ded.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"bg-[#f9f9f7] text-[#1a1a1a]","children":[["$","head",null,{"children":["$","link",null,{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"}]}],["$","body",null,{"className":"__variable_c7de49 __variable_5135d3 font-sans antialiased bg-[#f9f9f7] min-h-screen","children":[["$","$L9",null,{"children":["$","$La",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lc",null,{"children":["$","$Ld",null,{}]}],"templateStyles":[],"templateScripts":null,"notFound":[["$","$L11",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L12",null,{}]]}]]}]]}],"p":false,"v":null},"c":"$Q13"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":"$L1f"}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":"$L22"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$23",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"DU5F-k2NOdUYMXdP8vs8j"}
+14:C
+1f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+24:I[6869,[],"IconMark"]
+1c:null
+22:[["$","title","0",{"children":"About Us & Leadership | Universal College Patran"}],["$","meta","1",{"name":"description","content":"Learn about Universal College Patran, Dashmesh Charitable Trust, visionary leadership, institutional organogram, and 12 core values guiding higher education in Punjab since 2014."}],["$","meta","2",{"name":"author","content":"Universal College Patran (Dashmesh Charitable Trust)"}],["$","meta","3",{"name":"keywords","content":"Universal College Patran,MRSPTU Bathinda Affiliated College,PSOU Study Centre Patran,BCA College in Patran Patiala,PMSS Scholarship Punjab,Degree College Patran,Vocational Education Punjab"}],["$","meta","4",{"property":"og:title","content":"About Us & Leadership | Universal College Patran"}],["$","meta","5",{"property":"og:description","content":"Educational heritage, leadership vision, governance structure, and core values of Universal College Patran, Punjab."}],["$","meta","6",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","7",{"name":"twitter:title","content":"Universal College Patran"}],["$","meta","8",{"name":"twitter:description","content":"Degree & Vocational Education in Patran, Patiala, Punjab. Affiliated with MRSPTU Bathinda."}],["$","meta","9",{"name":"twitter:image","content":"https://universalcollegepatran.in/assets/campus/hero-exterior-wide.webp"}],["$","link","10",{"rel":"shortcut icon","href":"/favicon.ico"}],["$","link","11",{"rel":"icon","href":"/favicon.ico"}],["$","link","12",{"rel":"icon","href":"/favicon-96x96.png","sizes":"96x96","type":"image/png"}],["$","link","13",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L24","14",{}]]

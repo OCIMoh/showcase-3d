@@ -1,0 +1,6 @@
+:HL["/live/universal-college/_next/static/css/ecb666dbc31f466c.css","style"]
+:HL["/live/universal-college/_next/static/css/ebfa7ac860da9ded.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"campus","h":96,"c":"$Q2"}]]
+0:{"b":"DU5F-k2NOdUYMXdP8vs8j","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -49,6 +49,10 @@ export class SpatialRouter {
       // Check if same origin
       if (anchor.origin === window.location.origin) {
         const targetPath = anchor.pathname;
+        // Let self-hosted /live/<slug>/ builds perform a full page load
+        if (targetPath.startsWith('/live/')) {
+          return;
+        }
         // Don't intercept anchor hash jumps on the same page
         if (targetPath === window.location.pathname && anchor.hash) {
           return;
