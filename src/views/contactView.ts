@@ -54,29 +54,101 @@ export class ContactView implements SpatialView {
           </button>
         </header>
 
-        <!-- Centerpiece Focal Typography & Magnetic Dispatch Action -->
+        <!-- Centerpiece Split: Left Editorial + Right Project Brief Form -->
         <main class="ma-dispatch-center">
-          <div class="ma-mask-line">
-            <span class="ma-dispatch-kicker">COMMISSIONS &amp; SPATIAL WEB PARTNERSHIPS</span>
+          <div class="ma-dispatch-intro">
+            <div class="ma-mask-line">
+              <span class="ma-dispatch-kicker">COMMISSIONS &amp; SPATIAL WEB PARTNERSHIPS</span>
+            </div>
+
+            <h1 class="ma-dispatch-headline">
+              <div class="ma-mask-line"><span>Let’s build something</span></div>
+              <div class="ma-mask-line"><span>monumental.</span></div>
+            </h1>
+
+            <div class="ma-mask-line">
+              <p class="ma-dispatch-subhead">
+                Share your project brief. We respond to every inquiry within one business day.
+              </p>
+            </div>
           </div>
 
-          <h1 class="ma-dispatch-headline">
-            <div class="ma-mask-line"><span>Let’s build something</span></div>
-            <div class="ma-mask-line"><span>monumental.</span></div>
-          </h1>
+          <div class="ma-dispatch-panel">
+            <form class="ma-dispatch-form" id="contactBriefForm" novalidate>
+              <!-- Spam Honeypot -->
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="ma-dispatch-honeypot" />
 
-          <div class="ma-mask-line">
-            <p class="ma-dispatch-subhead">
-              We accept four bespoke WebGL commissions per quarter for forward-thinking maisons, architecture practices, and creative agencies.
-            </p>
-          </div>
+              <div class="ma-dispatch-grid">
+                <label class="ma-dispatch-field">
+                  <span class="ma-field-label">Full Name *</span>
+                  <input type="text" name="name" required autocomplete="name" placeholder="Alex Morgan" />
+                </label>
 
-          <!-- Single Direct Action Button (Show Nothing Just Say Contact Us) -->
-          <div class="ma-dispatch-actions" id="dispatchActions">
-            <button class="ma-dispatch-pill" id="dispatchMainBtn" type="button" aria-label="Contact Us">
-              <span class="ma-pill-label">Contact Us</span>
-              <span class="ma-pill-icon">↗</span>
-            </button>
+                <label class="ma-dispatch-field">
+                  <span class="ma-field-label">Work Email *</span>
+                  <input type="email" name="email" required autocomplete="email" placeholder="alex@company.com" />
+                </label>
+
+                <label class="ma-dispatch-field">
+                  <span class="ma-field-label">Company or Brand *</span>
+                  <input type="text" name="company" required autocomplete="organization" placeholder="Atelier / Brand Name" />
+                </label>
+
+                <label class="ma-dispatch-field">
+                  <span class="ma-field-label">Current Website (Optional)</span>
+                  <input type="url" name="website" autocomplete="url" placeholder="https://example.com" />
+                </label>
+
+                <label class="ma-dispatch-field">
+                  <span class="ma-field-label">Project Type</span>
+                  <select name="projectType">
+                    <option value="New 3D Website">New 3D Website</option>
+                    <option value="Interactive Product Showcase">Interactive Product Showcase</option>
+                    <option value="Agency Collaboration">Agency Collaboration</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+
+                <label class="ma-dispatch-field">
+                  <span class="ma-field-label">Budget Range</span>
+                  <select name="budget">
+                    <option value="Under $5,000">Under $5,000</option>
+                    <option value="$5,000-$15,000" selected>$5,000-$15,000</option>
+                    <option value="$15,000+">$15,000+</option>
+                    <option value="Need Advice">Need Advice</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="ma-dispatch-field ma-dispatch-field--full">
+                <span class="ma-field-label">Project Notes *</span>
+                <textarea name="notes" rows="2" required placeholder="Timeline, goals, and what you want visitors to feel..."></textarea>
+              </label>
+
+              <div class="ma-dispatch-status" id="contactFormStatus" role="status" aria-live="polite"></div>
+
+              <div class="ma-dispatch-actions" id="dispatchActions">
+                <button class="ma-dispatch-pill" id="dispatchMainBtn" type="submit" aria-label="Send Project Brief">
+                  <span class="ma-pill-label">Send Project Brief</span>
+                  <span class="ma-pill-icon">↗</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="ma-dispatch-success" id="contactSuccessState" hidden>
+              <div class="ma-dispatch-kicker">BRIEF RECEIVED</div>
+              <p class="ma-dispatch-subhead">
+                Thank you — your project brief is in our studio inbox. We’ll reply within one business day.
+              </p>
+              <div class="ma-dispatch-actions">
+                <button class="ma-dispatch-pill" id="contactSendAnotherBtn" type="button">
+                  <span class="ma-pill-label">Send Another Brief</span>
+                </button>
+                <button class="ma-dispatch-close-btn" id="contactSuccessReturnBtn" type="button">
+                  <span class="ma-dispatch-close-text">RETURN TO WORK</span>
+                </button>
+              </div>
+            </div>
           </div>
         </main>
 
@@ -100,36 +172,92 @@ export class ContactView implements SpatialView {
     const scrim = this.root.querySelector('#dispatchScrim');
     scrim?.addEventListener('click', () => this.onCloseCallback?.());
 
-    // Single Magnetic Atelier Dispatch Button
-    const mainBtn = (this.root.querySelector<HTMLButtonElement>('#dispatchMainBtn') ||
-      this.root.querySelector<HTMLButtonElement>('#dispatchCopyBtn') ||
-      this.root.querySelector<HTMLButtonElement>('#dispatchPillEmail')) as HTMLButtonElement | null;
-    const btnLabel = mainBtn?.querySelector<HTMLElement>('.ma-pill-label');
+    const shell = this.root.querySelector('.ma-dispatch-shell');
+    const center = this.root.querySelector('.ma-dispatch-center');
+    shell?.addEventListener('click', (e) => {
+      if (e.target === shell || e.target === center) {
+        this.onCloseCallback?.();
+      }
+    });
 
-    if (mainBtn) {
-      this.cleanupFns.push(attachMagneticEffect(mainBtn, { maxDistance: 45, pullFactor: 0.28 }));
+    // Project Brief Form Submission -> /api/contact (Nodemailer)
+    const form = this.root.querySelector<HTMLFormElement>('#contactBriefForm');
+    const submitBtn = this.root.querySelector<HTMLButtonElement>('#dispatchMainBtn');
+    const btnLabel = submitBtn?.querySelector<HTMLElement>('.ma-pill-label');
+    const statusEl = this.root.querySelector<HTMLElement>('#contactFormStatus');
+    const successEl = this.root.querySelector<HTMLElement>('#contactSuccessState');
+    const sendAnotherBtn = this.root.querySelector<HTMLButtonElement>('#contactSendAnotherBtn');
+    const successReturnBtn = this.root.querySelector<HTMLButtonElement>('#contactSuccessReturnBtn');
 
-      mainBtn.addEventListener('click', async () => {
-        const emailAddress = 'johndoe.@example.com';
-        try {
-          await navigator.clipboard.writeText(emailAddress);
-          mainBtn.classList.add('is-copied');
-          if (btnLabel) btnLabel.textContent = '✓ Email Copied';
-
-          const ariaLive = document.getElementById('maAriaLive');
-          if (ariaLive) ariaLive.textContent = 'Atelier inquiry initiated. Direct email copied to clipboard.';
-
-          window.location.href = `mailto:${emailAddress}?subject=Showcase-3D%20Commission%20Inquiry`;
-
-          setTimeout(() => {
-            mainBtn.classList.remove('is-copied');
-            if (btnLabel) btnLabel.textContent = 'Contact Us';
-          }, 2400);
-        } catch {
-          window.location.href = `mailto:${emailAddress}?subject=Showcase-3D%20Commission%20Inquiry`;
-        }
-      });
+    if (submitBtn) {
+      this.cleanupFns.push(attachMagneticEffect(submitBtn, { maxDistance: 45, pullFactor: 0.28 }));
     }
+
+    successReturnBtn?.addEventListener('click', () => this.onCloseCallback?.());
+    sendAnotherBtn?.addEventListener('click', () => {
+      if (!form || !successEl) return;
+      form.reset();
+      if (statusEl) statusEl.textContent = '';
+      successEl.hidden = true;
+      form.hidden = false;
+    });
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form || !submitBtn) return;
+
+      const data = new FormData(form);
+      const payload = {
+        _gotcha: String(data.get('_gotcha') || ''),
+        name: String(data.get('name') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        company: String(data.get('company') || '').trim(),
+        website: String(data.get('website') || '').trim(),
+        projectType: String(data.get('projectType') || 'New 3D Website'),
+        budget: String(data.get('budget') || 'Need Advice'),
+        notes: String(data.get('notes') || '').trim()
+      };
+
+      if (!payload.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) || !payload.company || !payload.notes) {
+        if (statusEl) {
+          statusEl.textContent = 'Please complete your name, valid work email, company, and project notes.';
+          statusEl.classList.add('is-error');
+        }
+        return;
+      }
+
+      submitBtn.disabled = true;
+      if (btnLabel) btnLabel.textContent = 'Sending Brief...';
+      if (statusEl) {
+        statusEl.textContent = '';
+        statusEl.classList.remove('is-error');
+      }
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) {
+          throw new Error(json.error || 'Unable to send brief right now.');
+        }
+
+        form.hidden = true;
+        if (successEl) successEl.hidden = false;
+        const ariaLive = document.getElementById('maAriaLive');
+        if (ariaLive) ariaLive.textContent = 'Project brief sent. We will reply within one business day.';
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = err instanceof Error ? err.message : 'Unable to send brief right now.';
+          statusEl.classList.add('is-error');
+        }
+      } finally {
+        submitBtn.disabled = false;
+        if (btnLabel) btnLabel.textContent = 'Send Project Brief';
+      }
+    });
   }
 
   public async enter(): Promise<void> {

@@ -570,27 +570,11 @@ export class CylinderCarouselEngine {
   }
 
   /**
-   * Navigates directly to the self-hosted live build if synced, otherwise opens the 3D case study.
+   * Opens the self-hosted live build in a new tab if synced, otherwise opens the 3D case study.
    */
   private launchOrOpenProject(proj: ShowcaseProject, clientX: number, clientY: number): void {
     if (LIVE_BUILD_SLUGS.has(proj.slug)) {
-      const curtain = document.createElement('div');
-      curtain.style.cssText =
-        'position:fixed;inset:0;z-index:2147483647;background:#08080a;color:#f5f5f0;' +
-        'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;' +
-        'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;opacity:0;transition:opacity 0.22s ease;';
-      const title = proj.title.split('—')[0].trim().toUpperCase();
-      curtain.innerHTML =
-        `<div style="font-size:11px;letter-spacing:0.24em;opacity:0.6;">SHOWCASE3D // LIVE BUILD</div>` +
-        `<div style="font-size:15px;letter-spacing:0.14em;font-weight:500;">${title}</div>` +
-        `<div style="font-size:10px;letter-spacing:0.2em;opacity:0.45;">LOADING EXPERIENCE...</div>`;
-      document.body.appendChild(curtain);
-      requestAnimationFrame(() => {
-        curtain.style.opacity = '1';
-      });
-      setTimeout(() => {
-        window.location.assign(`/live/${proj.slug}/`);
-      }, 180);
+      window.open(`/live/${proj.slug}/`, '_blank', 'noopener,noreferrer');
       return;
     }
     this.openProject(proj, clientX, clientY);
