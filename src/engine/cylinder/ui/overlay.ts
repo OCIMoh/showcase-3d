@@ -139,8 +139,11 @@ export class OverlayComponent {
       <!-- Minimal Top Header -->
       <header class="ma-minimal-header" id="maHeader">
         <a class="ma-minimal-header__brand" href="/" aria-label="Showcase3D Home">
-          <div class="ma-brand-line-1">Showcase3D.cloud</div>
-          <div class="ma-brand-line-2">Creative Technology Studio</div>
+          <img class="ma-brand-icon" src="/assets/og-image.jpg" alt="" width="38" height="38" />
+          <div class="ma-brand-text">
+            <div class="ma-brand-line-1">Showcase3D.cloud</div>
+            <div class="ma-brand-line-2">Creative Technology Studio</div>
+          </div>
         </a>
 
         <nav class="ma-minimal-header__nav" aria-label="Main Navigation">
