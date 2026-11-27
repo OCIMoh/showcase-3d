@@ -20,6 +20,13 @@ export class SpatialRouter {
 
   constructor() {
     this.currentMatched = matchRoute(window.location.pathname);
+    const normalizedInitial =
+      window.location.pathname.length > 1 && window.location.pathname.endsWith('/')
+        ? window.location.pathname.slice(0, -1)
+        : window.location.pathname;
+    if (this.currentMatched.pathname !== normalizedInitial) {
+      window.history.replaceState({ path: this.currentMatched.pathname }, '', this.currentMatched.pathname);
+    }
     this.metaDescriptionEl = document.querySelector('meta[name="description"]');
 
     // 1. Listen for browser back / forward buttons
@@ -102,6 +109,10 @@ export class SpatialRouter {
 
   private handleLocationChange(pathname: string, silent: boolean): void {
     const nextMatched = matchRoute(pathname);
+    const normalizedInput = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+    if (nextMatched.pathname !== normalizedInput) {
+      window.history.replaceState({ path: nextMatched.pathname }, '', nextMatched.pathname);
+    }
     this.previousMatched = this.currentMatched;
     this.currentMatched = nextMatched;
 

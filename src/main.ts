@@ -138,7 +138,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const targetSlug = current.params.slug;
         const activeProj = engine.getActiveProject();
         if (!activeProj || activeProj.slug !== targetSlug) {
-          engine.openProjectBySlug(targetSlug);
+          const opened = engine.openProjectBySlug(targetSlug);
+          if (!opened) {
+            router.navigate('/', { replace: true });
+          }
         }
         break;
       }
